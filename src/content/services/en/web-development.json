@@ -1,0 +1,17 @@
+{
+  "lang": "en",
+  "slug": "web-development",
+  "order": 1,
+  "icon": "web",
+  "title": "Web Development",
+  "tagline": "Websites that do more than look good.",
+  "summary": "From company profiles and landing pages to web apps—fast, responsive, and ready to grow with your business.",
+  "description": "We build websites on the right foundation: clear content structure, fast performance, and a comfortable experience at every screen size. A great fit for company profiles, product launch pages, portals, and web apps with custom workflows.",
+  "deliverables": [
+    "Company profiles & landing pages",
+    "Web apps & dashboards",
+    "API & payment integrations",
+    "Performance & basic SEO optimisation",
+    "Responsive layouts on every device"
+  ]
+}

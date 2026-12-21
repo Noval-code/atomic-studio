@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Atomic Studio">
+  <defs>
+    <mask id="atomic-star-cut">
+      <rect width="120" height="120" fill="#ffffff" />
+      <path
+        d="M60 30 C62 45 68 52 88 60 C69 67 63.5 73 62.8 83 L62.8 114 L57.2 114 L57.2 83 C56.5 73 51 67 32 60 C52 52 58 45 60 30 Z"
+        fill="#000000"
+      />
+    </mask>
+  </defs>
+  <path d="M45 6 H75 L114 110 H6 Z" fill="#FF1F1F" mask="url(#atomic-star-cut)" />
+</svg>

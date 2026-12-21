@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Star from '../components/Star.astro';
+import { ui } from '../i18n/ui';
+import { route } from '../i18n/routing';
+import { whatsappUrl } from '../i18n/whatsapp';
+
+const t = ui.id;
+const nf = t.notFound;
+const en = ui.en.notFound;
+---
+
+<BaseLayout lang="id" title={t.meta.notFound.title} description={t.meta.notFound.description} noindex>
+  <section class="relative flex min-h-[68vh] items-center overflow-hidden py-16 sm:py-24">
+    <div class="bg-grid mask-fade-b pointer-events-none absolute inset-0 opacity-60" aria-hidden="true"></div>
+    <div
+      class="pointer-events-none absolute left-1/2 top-1/2 size-[30rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-red/15 blur-[130px]"
+      aria-hidden="true"
+    >
+    </div>
+
+    <div class="wrap relative text-center">
+      <p class="eyebrow justify-center rise">
+        <Star class="size-3 text-red" />
+        {nf.label}
+      </p>
+      <p class="headline mt-5 text-[clamp(5.5rem,20vw,14rem)] leading-[0.8] text-chrome">404</p>
+      <h1 class="headline mt-3 text-[clamp(2.2rem,5vw,4.2rem)] leading-[0.95] text-paper">
+        {nf.title}
+      </h1>
+      <p class="mx-auto mt-5 max-w-lg text-[1rem] leading-relaxed text-muted">{nf.text}</p>
+      <p class="mx-auto mt-2 max-w-lg text-[0.88rem] leading-relaxed text-muted/70" lang="en">
+        {en.title} {en.text}
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a href={route('id', 'home')} class="btn btn-primary">
+          <span>{nf.homeCta}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a
+          href={whatsappUrl('id')}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-outline"
+        >
+          <span>{nf.contactCta}</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,287 @@
+---
+import Star from './Star.astro';
+
+interface Props {
+  panelTitle: string;
+  topRight: string;
+  bottomLeft: string;
+  sticker: string;
+  alt: string;
+}
+
+const { panelTitle, topRight, bottomLeft, sticker, alt } = Astro.props;
+const uid = Math.random().toString(36).slice(2, 8);
+const circularText =
+  'ATOMIC STUDIO ✦ SOFTWARE HOUSE ✦ ATOMIC STUDIO ✦ SOFTWARE HOUSE ✦ ATOMIC STUDIO ✦ SOFTWARE HOUSE ✦ ';
+---
+
+<div class="rise relative mx-auto w-full max-w-[35rem]" style="animation-delay: 260ms" role="img" aria-label={alt}>
+  <div
+    class="relative aspect-square overflow-hidden rounded-[2.25rem] border border-line bg-[#090808] sm:rounded-[2.75rem]"
+  >
+    <div class="bg-grid-sm absolute inset-0 opacity-50" aria-hidden="true"></div>
+    <div
+      class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,34,34,0.26)_0%,rgba(255,34,34,0.07)_40%,transparent_70%)]"
+      aria-hidden="true"
+    >
+    </div>
+
+    <div
+      class="absolute inset-x-0 top-0 z-10 flex items-center justify-between gap-3 p-5 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-paper/60 sm:p-6 sm:text-[0.64rem]"
+    >
+      <span class="flex items-center gap-2">
+        <span class="size-1.5 rounded-full bg-acid"></span>
+        {panelTitle}
+      </span>
+      <span>{topRight}</span>
+    </div>
+
+    <div class="absolute left-1/2 top-1/2 w-[94%] -translate-x-1/2 -translate-y-1/2">
+      <svg viewBox="0 0 640 640" class="h-auto w-full overflow-visible" aria-hidden="true">
+        <defs>
+          <radialGradient id={`glow-${uid}`} cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ff5538" stop-opacity="0.5"></stop>
+            <stop offset="45%" stop-color="#ff2222" stop-opacity="0.2"></stop>
+            <stop offset="100%" stop-color="#ff2222" stop-opacity="0"></stop>
+          </radialGradient>
+          <linearGradient id={`star-${uid}`} x1="15%" y1="5%" x2="85%" y2="95%">
+            <stop offset="0%" stop-color="#ff9871"></stop>
+            <stop offset="32%" stop-color="#ff2a22"></stop>
+            <stop offset="72%" stop-color="#d90f18"></stop>
+            <stop offset="100%" stop-color="#7c0710"></stop>
+          </linearGradient>
+          <linearGradient id={`chrome-${uid}`} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fffdf8"></stop>
+            <stop offset="28%" stop-color="#b7b0a6"></stop>
+            <stop offset="50%" stop-color="#5e5954"></stop>
+            <stop offset="68%" stop-color="#f3eee4"></stop>
+            <stop offset="100%" stop-color="#8d877f"></stop>
+          </linearGradient>
+          <path
+            id={`circle-${uid}`}
+            d="M 320,320 m -288,0 a 288,288 0 1,1 576,0 a 288,288 0 1,1 -576,0"
+          ></path>
+        </defs>
+
+        <circle cx="320" cy="320" r="316" fill={`url(#glow-${uid})`}></circle>
+
+        <g stroke="#f3eee4" stroke-opacity="0.14" stroke-width="1">
+          <path d="M320 10v48M320 582v48M10 320h48M582 320h48"></path>
+        </g>
+
+        <circle
+          cx="320"
+          cy="320"
+          r="308"
+          fill="none"
+          stroke="#f3eee4"
+          stroke-opacity="0.24"
+          stroke-width="1"
+          stroke-dasharray="2 11"></circle>
+
+        <g class="core-ring">
+          <circle cx="320" cy="320" r="252" fill="none" stroke="#f3eee4" stroke-opacity="0.18" stroke-width="1"
+          ></circle>
+          <circle
+            cx="320"
+            cy="320"
+            r="252"
+            fill="none"
+            stroke="#ff2222"
+            stroke-width="2.5"
+            stroke-dasharray="92 1491"
+            stroke-linecap="round"
+            transform="rotate(-90 320 320)"></circle>
+          <circle cx="320" cy="68" r="4.5" fill="#d8ff47"></circle>
+        </g>
+
+        <text
+          class="core-arc"
+          fill="#f3eee4"
+          fill-opacity="0.82"
+          font-family="'JetBrains Mono Variable', monospace"
+          font-size="13"
+          font-weight="500"
+          letter-spacing="10.2"
+        >
+          <textPath href={`#circle-${uid}`}>{circularText}</textPath>
+        </text>
+
+        <g class="core-orbit core-orbit--one">
+          <ellipse
+            cx="320"
+            cy="320"
+            rx="292"
+            ry="86"
+            transform="rotate(-24 320 320)"
+            fill="none"
+            stroke="#f3eee4"
+            stroke-opacity="0.32"
+            stroke-width="1.2"></ellipse>
+          <circle
+            cx="586.7"
+            cy="201.2"
+            r="9"
+            fill={`url(#chrome-${uid})`}
+            stroke="#060606"
+            stroke-width="2"></circle>
+        </g>
+
+        <g class="core-orbit core-orbit--two">
+          <ellipse
+            cx="320"
+            cy="320"
+            rx="270"
+            ry="74"
+            transform="rotate(32 320 320)"
+            fill="none"
+            stroke="#ff2222"
+            stroke-opacity="0.38"
+            stroke-width="1"
+            stroke-dasharray="4 8"></ellipse>
+          <circle cx="91" cy="463" r="6" fill="#ff2222"></circle>
+        </g>
+
+        <path
+          class="core-echo"
+          d="M320 146 C332 268 372 308 494 320 C372 332 332 372 320 494 C308 372 268 332 146 320 C268 308 308 268 320 146 Z"
+          fill="none"
+          stroke={`url(#chrome-${uid})`}
+          stroke-width="2"
+          opacity="0.8"
+          transform="rotate(45 320 320)"></path>
+
+        <g class="core-star">
+          <path
+            d="M320 128 C335 264 376 305 512 320 C376 335 335 376 320 512 C305 376 264 335 128 320 C264 305 305 264 320 128 Z"
+            fill={`url(#star-${uid})`}
+            stroke="#ffb199"
+            stroke-opacity="0.35"
+            stroke-width="1.5"></path>
+          <path
+            d="M320 176 C330 278 362 310 464 320 C362 330 330 362 320 464 C310 362 278 330 176 320 C278 310 310 278 320 176 Z"
+            fill="none"
+            stroke="#ffffff"
+            stroke-opacity="0.24"
+            stroke-width="1"></path>
+        </g>
+
+        <g fill="#f3eee4">
+          <circle cx="122" cy="118" r="2.5"></circle>
+          <circle cx="528" cy="500" r="2"></circle>
+          <circle cx="540" cy="112" r="1.8" fill="#d8ff47"></circle>
+          <circle cx="96" cy="470" r="1.6"></circle>
+        </g>
+      </svg>
+    </div>
+
+    <div
+      class="pointer-events-none absolute left-4 top-14 z-10 hidden h-6 w-6 border-l border-t border-red/70 sm:block"
+      aria-hidden="true"
+    >
+    </div>
+    <div
+      class="pointer-events-none absolute bottom-16 right-4 z-10 hidden h-6 w-6 border-b border-r border-red/70 sm:block"
+      aria-hidden="true"
+    >
+    </div>
+
+    <div
+      class="absolute inset-x-0 bottom-0 z-10 flex items-center justify-between gap-3 p-5 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-paper/60 sm:p-6 sm:text-[0.64rem]"
+    >
+      <span>{bottomLeft}</span>
+      <span class="hidden sm:inline">© 2026</span>
+    </div>
+  </div>
+
+  <div
+    class="core-sticker absolute -bottom-4 left-4 z-20 hidden items-center gap-2 rounded-full border border-void bg-acid px-4 py-2.5 font-mono text-[0.64rem] font-semibold uppercase tracking-[0.09em] text-void shadow-[4px_4px_0_#060606] sm:inline-flex"
+  >
+    <Star class="size-3" />
+    {sticker}
+  </div>
+</div>
+
+<style>
+  .core-ring {
+    transform-box: view-box;
+    transform-origin: 50% 50%;
+    animation: core-spin 64s linear infinite;
+  }
+
+  .core-orbit--one {
+    transform-box: view-box;
+    transform-origin: 50% 50%;
+    animation: core-spin 22s linear infinite;
+  }
+
+  .core-orbit--two {
+    transform-box: view-box;
+    transform-origin: 50% 50%;
+    animation: core-spin-reverse 30s linear infinite;
+  }
+
+  .core-star {
+    transform-box: view-box;
+    transform-origin: 50% 50%;
+    animation: core-pulse 5.5s ease-in-out infinite;
+  }
+
+  .core-echo {
+    transform-box: view-box;
+    transform-origin: 50% 50%;
+    animation: core-echo-spin 90s linear infinite;
+  }
+
+  .core-sticker {
+    transform: rotate(-4deg);
+  }
+
+  @keyframes core-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes core-spin-reverse {
+    to {
+      transform: rotate(-360deg);
+    }
+  }
+
+  @keyframes core-pulse {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.035);
+    }
+  }
+
+  @keyframes core-echo-spin {
+    from {
+      transform: rotate(45deg);
+    }
+    to {
+      transform: rotate(405deg);
+    }
+  }
+
+  /* Di layar sempit teks melingkar menabrak label panel, jadi disembunyikan. */
+  @media (max-width: 639px) {
+    .core-arc {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .core-ring,
+    .core-orbit--one,
+    .core-orbit--two,
+    .core-star,
+    .core-echo {
+      animation: none;
+    }
+  }
+</style>

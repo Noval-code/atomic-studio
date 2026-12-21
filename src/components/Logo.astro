@@ -1,0 +1,45 @@
+---
+interface Props {
+  size?: 'sm' | 'lg';
+  class?: string;
+}
+
+const { size = 'sm', class: className = '' } = Astro.props;
+const maskId = `logo-cut-${Math.random().toString(36).slice(2, 9)}`;
+---
+
+<span class:list={['inline-flex items-center', size === 'lg' ? 'gap-3.5' : 'gap-2.5', className]}>
+  <svg
+    viewBox="0 0 120 120"
+    class:list={['shrink-0 text-red', size === 'lg' ? 'h-12 w-12' : 'h-9 w-9']}
+    aria-hidden="true"
+  >
+    <defs>
+      <mask id={maskId}>
+        <rect width="120" height="120" fill="#ffffff"></rect>
+        <path
+          d="M60 30 C62 45 68 52 88 60 C69 67 63.5 73 62.8 83 L62.8 114 L57.2 114 L57.2 83 C56.5 73 51 67 32 60 C52 52 58 45 60 30 Z"
+          fill="#000000"></path>
+      </mask>
+    </defs>
+    <path d="M45 6 H75 L114 110 H6 Z" fill="currentColor" mask={`url(#${maskId})`}></path>
+  </svg>
+  <span class="flex flex-col leading-none">
+    <span
+      class:list={[
+        'font-wide font-extrabold uppercase leading-[0.86] tracking-[-0.035em] text-paper',
+        size === 'lg' ? 'text-[1.55rem]' : 'text-[1.06rem]',
+      ]}
+      >Atomic</span
+    >
+    <span
+      class:list={[
+        'font-mono font-medium uppercase leading-none text-red',
+        size === 'lg'
+          ? 'mt-1.5 text-[0.62rem] tracking-[0.52em]'
+          : 'mt-[3px] text-[0.52rem] tracking-[0.46em]',
+      ]}
+      >Studio</span
+    >
+  </span>
+</span>

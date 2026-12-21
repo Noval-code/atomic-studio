@@ -1,0 +1,17 @@
+{
+  "lang": "en",
+  "slug": "custom-software",
+  "order": 3,
+  "icon": "custom",
+  "title": "Custom Software",
+  "tagline": "Systems that work the way you do.",
+  "summary": "Internal tools, dashboards, and automation built specifically for business problems off-the-shelf software can't solve.",
+  "description": "Every team works differently, and off-the-shelf software often forces you to compromise. We design custom software—from internal systems and data management to workflow automation—that genuinely fits the way you operate.",
+  "deliverables": [
+    "Internal systems & portals",
+    "Dashboards & reporting",
+    "Workflow automation",
+    "User & access management",
+    "Integrations with your existing tools"
+  ]
+}

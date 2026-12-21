@@ -1,0 +1,17 @@
+{
+  "lang": "id",
+  "slug": "custom-software",
+  "order": 3,
+  "icon": "custom",
+  "title": "Software Kustom",
+  "tagline": "Sistem yang mengikuti cara kerja kamu.",
+  "summary": "Tools internal, dashboard, dan otomasi yang dirancang khusus untuk masalah bisnis yang tidak selesai oleh software jadi.",
+  "description": "Proses bisnis tiap tim berbeda, dan software jadi sering memaksa kamu berkompromi. Kami merancang software kustom—dari sistem internal dan manajemen data sampai otomasi alur kerja—yang benar-benar pas dengan operasional kamu.",
+  "deliverables": [
+    "Sistem internal & portal",
+    "Dashboard & laporan",
+    "Otomasi alur kerja",
+    "Manajemen pengguna & hak akses",
+    "Integrasi dengan tools yang sudah ada"
+  ]
+}

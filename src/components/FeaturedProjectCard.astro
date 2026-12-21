@@ -1,0 +1,103 @@
+---
+import type { ProjectEntry } from '../lib/content';
+import { ui, type Lang } from '../i18n/ui';
+import { projectRoute } from '../i18n/routing';
+import { whatsappUrl } from '../i18n/whatsapp';
+import ProjectCover from './ProjectCover.astro';
+import Star from './Star.astro';
+
+interface Props {
+  project: ProjectEntry;
+  lang: Lang;
+  index?: string;
+}
+
+const { project, lang, index = '01' } = Astro.props;
+const t = ui[lang];
+const p = project.data;
+const href = projectRoute(lang, p.slug);
+---
+
+<article
+  class="group relative overflow-hidden rounded-[1.8rem] border border-line bg-surface p-2.5 sm:rounded-[2.25rem] sm:p-3"
+  data-reveal
+>
+  <div class="grid gap-2.5 lg:grid-cols-12 lg:gap-3">
+    <a
+      href={href}
+      class="relative block overflow-hidden rounded-[1.35rem] bg-ink sm:rounded-[1.7rem] lg:col-span-8"
+      aria-label={`${t.common.viewCaseStudy}: ${p.title}`}
+    >
+      <ProjectCover
+        lang={lang}
+        class="transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+      />
+    </a>
+
+    <div
+      class="flex min-w-0 flex-col justify-between gap-8 rounded-[1.35rem] bg-ink p-6 sm:rounded-[1.7rem] sm:p-8 lg:col-span-4 lg:p-7 xl:p-9"
+    >
+      <div>
+        <div class="flex items-center justify-between gap-4">
+          <span class="chip">
+            <Star class="size-2.5 text-red" />
+            {p.type}
+          </span>
+          <span class="font-mono text-[0.66rem] uppercase tracking-[0.14em] text-muted">
+            {index} — {p.year}
+          </span>
+        </div>
+
+        <h3
+          class="headline mt-8 text-[clamp(1.5rem,2.9vw,2.6rem)] leading-[0.9] break-words text-paper transition-colors duration-500 group-hover:text-red lg:mt-10"
+          style="font-stretch: 110%"
+        >
+          <a href={href}>{p.title}</a>
+        </h3>
+        <p class="mt-2 font-mono text-[0.62rem] font-medium tracking-[0.12em] text-acid uppercase">
+          {p.tag}
+        </p>
+        <p class="mt-4 text-[0.97rem] leading-relaxed text-muted">
+          {p.summary}
+        </p>
+
+        <dl class="mt-8 border-t border-line text-[0.82rem]">
+          <div class="flex items-center justify-between gap-4 border-b border-line py-3">
+            <dt class="font-mono text-[0.63rem] uppercase tracking-[0.12em] text-muted">
+              {t.project.meta.year}
+            </dt>
+            <dd class="font-medium text-paper">{p.year}</dd>
+          </div>
+          <div class="flex items-center justify-between gap-4 border-b border-line py-3">
+            <dt class="font-mono text-[0.63rem] uppercase tracking-[0.12em] text-muted">
+              {t.project.meta.role}
+            </dt>
+            <dd class="font-medium text-paper">{p.role}</dd>
+          </div>
+          <div class="flex items-center justify-between gap-4 border-b border-line py-3">
+            <dt class="font-mono text-[0.63rem] uppercase tracking-[0.12em] text-muted">
+              {t.project.meta.type}
+            </dt>
+            <dd class="font-medium text-paper">{p.type}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="flex flex-col gap-4">
+        <a href={href} class="btn btn-paper w-full">
+          <span>{t.common.viewCaseStudy}</span>
+          <span aria-hidden="true" class="text-[0.95rem]">↗</span>
+        </a>
+        <a
+          href={whatsappUrl(lang, { type: 'project', title: p.title })}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-underline self-start text-muted transition-colors duration-300 hover:text-paper"
+        >
+          <span>{t.project.discuss}</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</article>

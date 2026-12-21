@@ -1,0 +1,164 @@
+---
+import Logo from './Logo.astro';
+import Star from './Star.astro';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+import { ui, type Lang } from '../i18n/ui';
+import { alternatePath, normalizePath, route, type RouteKey } from '../i18n/routing';
+import { whatsappUrl } from '../i18n/whatsapp';
+import { SITE } from '../config/site';
+import { getServices } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+  currentPath?: string;
+}
+
+const { lang, currentPath } = Astro.props;
+const t = ui[lang];
+const path = normalizePath(currentPath ?? Astro.url.pathname);
+const otherLang: Lang = lang === 'id' ? 'en' : 'id';
+const switchPath = alternatePath(path);
+const services = await getServices(lang);
+const year = new Date().getFullYear();
+
+const exploreLinks: { key: RouteKey; label: string }[] = [
+  { key: 'home', label: t.nav.home },
+  { key: 'services', label: t.nav.services },
+  { key: 'work', label: t.nav.work },
+  { key: 'contact', label: t.nav.contact },
+];
+---
+
+<footer class="relative overflow-hidden border-t border-line bg-ink">
+  <div class="wrap relative pt-16 sm:pt-20 lg:pt-24">
+    <div class="grid gap-12 lg:grid-cols-12 lg:gap-8">
+      <div class="lg:col-span-5">
+        <a
+          href={route(lang, 'home')}
+          class="inline-flex transition-opacity duration-300 hover:opacity-80"
+          aria-label={`Atomic Studio — ${t.nav.home}`}
+        >
+          <Logo size="lg" />
+        </a>
+        <p class="mt-6 max-w-sm text-[0.98rem] leading-relaxed text-muted">
+          {t.footer.tagline}
+        </p>
+        <a
+          href={whatsappUrl(lang)}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-outline mt-7 min-h-[2.9rem]!"
+        >
+          <WhatsAppIcon class="size-4 text-red" text={t.footer.whatsappLabel} />
+          <span>{SITE.whatsappDisplay}</span>
+        </a>
+      </div>
+
+      <nav class="lg:col-span-2" aria-labelledby="footer-explore">
+        <h2 id="footer-explore" class="eyebrow mb-5 text-[0.64rem]!">
+          <Star class="size-2.5 text-red" />
+          {t.footer.exploreLabel}
+        </h2>
+        <ul class="space-y-3">
+          {
+            exploreLinks.map((item) => (
+              <li>
+                <a
+                  href={route(lang, item.key)}
+                  class="text-[0.95rem] text-paper/80 transition-colors duration-300 hover:text-red"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <nav class="lg:col-span-3" aria-labelledby="footer-services">
+        <h2 id="footer-services" class="eyebrow mb-5 text-[0.64rem]!">
+          <Star class="size-2.5 text-red" />
+          {t.footer.servicesLabel}
+        </h2>
+        <ul class="space-y-3">
+          {
+            services.map((service) => (
+              <li>
+                <a
+                  href={`${route(lang, 'services')}#${service.data.slug}`}
+                  class="text-[0.95rem] text-paper/80 transition-colors duration-300 hover:text-red"
+                >
+                  {service.data.title}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div class="lg:col-span-2">
+        <h2 class="eyebrow mb-5 text-[0.64rem]!">
+          <Star class="size-2.5 text-red" />
+          {t.footer.contactLabel}
+        </h2>
+        <ul class="space-y-3 text-[0.95rem] text-paper/80">
+          <li>
+            <a
+              href={route(lang, 'contact')}
+              class="transition-colors duration-300 hover:text-red"
+            >
+              {t.nav.contact}
+            </a>
+          </li>
+          <li>
+            <a
+              href={whatsappUrl(lang)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="transition-colors duration-300 hover:text-red"
+            >
+              {t.footer.whatsappLabel} ↗
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-14 flex flex-col gap-4 border-t border-line py-6 font-mono text-[0.65rem] uppercase tracking-[0.09em] text-muted sm:mt-16 sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} {SITE.name}. {t.footer.rights}</p>
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+        <div class="flex items-center gap-0.5 rounded-full border border-line p-0.5" aria-label={t.common.language}>
+          <span class="rounded-full bg-paper px-2.5 py-1 leading-none text-void" aria-current="true">
+            {lang.toUpperCase()}
+          </span>
+          <a
+            href={switchPath}
+            hreflang={otherLang}
+            lang={otherLang}
+            class="rounded-full px-2.5 py-1 leading-none text-muted transition-colors hover:text-paper"
+            aria-label={`${t.common.switchToLabel}: ${otherLang.toUpperCase()}`}
+          >
+            {otherLang.toUpperCase()}
+          </a>
+        </div>
+        <a
+          href="https://astro.build"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="transition-colors duration-300 hover:text-paper"
+        >
+          {t.footer.builtWith} ↗
+        </a>
+        <a href="#top" class="transition-colors duration-300 hover:text-paper">
+          {t.common.backToTop} ↑
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="pointer-events-none relative -mb-[0.12em] select-none overflow-hidden" aria-hidden="true">
+    <p class="headline whitespace-nowrap text-center text-[clamp(2.8rem,10.1vw,9.6rem)] leading-[0.78] text-stroke-red opacity-80">
+      Atomic Studio
+    </p>
+  </div>
+</footer>

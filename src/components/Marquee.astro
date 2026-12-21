@@ -1,0 +1,35 @@
+---
+import Star from './Star.astro';
+
+interface Props {
+  items: readonly string[];
+  variant?: 'red' | 'dark';
+  duration?: string;
+}
+
+const { items, variant = 'red', duration = '38s' } = Astro.props;
+---
+
+<div
+  class:list={[
+    'marquee border-y',
+    variant === 'red'
+      ? 'border-void/20 bg-red text-void'
+      : 'border-line bg-surface text-paper',
+  ]}
+>
+  <div class="marquee__track py-3.5 sm:py-4" style={`--marquee-duration: ${duration}`}>
+    {
+      [0, 1].map((copyIndex) => (
+        <div class="flex shrink-0 items-center" aria-hidden={copyIndex === 1 ? 'true' : undefined}>
+          {items.map((item) => (
+            <span class="flex shrink-0 items-center gap-5 pr-5 font-mono text-[0.68rem] font-semibold uppercase tracking-[0.15em] sm:gap-7 sm:pr-7 sm:text-[0.72rem]">
+              <span>{item}</span>
+              <Star class="size-3 shrink-0 opacity-85" />
+            </span>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</div>

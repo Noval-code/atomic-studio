@@ -1,0 +1,224 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCover from '../components/ProjectCover.astro';
+import Star from '../components/Star.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { ui, type Lang } from '../i18n/ui';
+import { route } from '../i18n/routing';
+import { whatsappUrl } from '../i18n/whatsapp';
+import type { ProjectEntry } from '../lib/content';
+
+interface Props {
+  project: ProjectEntry;
+  lang: Lang;
+}
+
+const { project, lang } = Astro.props;
+const p = project.data;
+const t = ui[lang];
+const meta = {
+  title: lang === 'id' ? `${p.title} — Studi Kasus ${p.tag}` : `${p.title} — ${p.tag} Case Study`,
+  description: p.summary,
+};
+const workHref = route(lang, 'work');
+const waProject = whatsappUrl(lang, { type: 'project', title: p.title });
+---
+
+<BaseLayout lang={lang} title={meta.title} description={meta.description}>
+  <article>
+    <!-- ============ PROJECT HEADER ============ -->
+    <header class="relative overflow-hidden border-b border-line">
+      <div class="bg-grid mask-fade-b pointer-events-none absolute inset-0 opacity-60" aria-hidden="true"></div>
+      <div
+        class="pointer-events-none absolute -top-32 right-[-6%] size-[28rem] rounded-full bg-red/15 blur-[130px]"
+        aria-hidden="true"
+      >
+      </div>
+
+      <div class="wrap project-head relative pb-12 pt-9 sm:pt-12 lg:pb-16">
+        <nav aria-label="Breadcrumb" class="rise font-mono text-[0.66rem] tracking-[0.1em] text-muted uppercase">
+          <a href={workHref} class="transition-colors duration-300 hover:text-paper">{t.project.breadcrumbWork}</a>
+          <span class="mx-2.5 text-red" aria-hidden="true">/</span>
+          <span class="text-paper" aria-current="page">{p.title}</span>
+        </nav>
+
+        <div class="rise mt-8 flex flex-wrap items-center gap-2.5" style="animation-delay: 60ms">
+          <span class="chip border-red/40 bg-red/10">
+            <Star class="size-2.5 text-red" />
+            {p.tag}
+          </span>
+          <span class="chip">{p.type}</span>
+          <span class="chip">{p.year}</span>
+        </div>
+
+        <h1
+          class="headline rise mt-6 leading-[0.84] text-paper"
+          style="animation-delay: 120ms; font-size: min(8.5rem, 10.4cqw);"
+        >
+          {p.title}
+        </h1>
+
+        <p
+          class="rise mt-7 max-w-3xl text-[1.08rem] leading-relaxed text-muted sm:text-[1.24rem]"
+          style="animation-delay: 200ms"
+        >
+          {p.subtitle}
+        </p>
+
+        <dl class="rise mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3" style="animation-delay: 280ms">
+          <div class="bg-surface px-5 py-5 sm:px-6">
+            <dt class="font-mono text-[0.63rem] tracking-[0.14em] text-muted uppercase">{t.project.meta.year}</dt>
+            <dd class="mt-2 font-wide text-[1.05rem] font-bold text-paper">{p.year}</dd>
+          </div>
+          <div class="bg-surface px-5 py-5 sm:px-6">
+            <dt class="font-mono text-[0.63rem] tracking-[0.14em] text-muted uppercase">{t.project.meta.role}</dt>
+            <dd class="mt-2 font-wide text-[1.05rem] font-bold text-paper">{p.role}</dd>
+          </div>
+          <div class="bg-surface px-5 py-5 sm:px-6">
+            <dt class="font-mono text-[0.63rem] tracking-[0.14em] text-muted uppercase">{t.project.meta.type}</dt>
+            <dd class="mt-2 font-wide text-[1.05rem] font-bold text-paper">{p.type}</dd>
+          </div>
+        </dl>
+      </div>
+    </header>
+
+    <!-- ============ COVER ============ -->
+    <section class="wrap pt-8 sm:pt-10" aria-label={p.title}>
+      <div
+        class="overflow-hidden rounded-[1.9rem] border border-line bg-surface p-2.5 sm:rounded-[2.4rem] sm:p-3.5"
+        data-reveal
+      >
+        <ProjectCover lang={lang} label={t.project.coverAlt} class="rounded-[1.45rem]! sm:rounded-[1.9rem]!" />
+      </div>
+    </section>
+
+    <!-- ============ OVERVIEW ============ -->
+    <section class="py-16 sm:py-24 lg:py-28" aria-labelledby="overview-title">
+      <div class="wrap grid gap-8 lg:grid-cols-12 lg:gap-12">
+        <div class="lg:col-span-4" data-reveal>
+          <div class="lg:sticky lg:top-28">
+            <p class="eyebrow">
+              <Star class="size-3 text-red" />
+              {t.project.overviewLabel}
+            </p>
+            <h2 id="overview-title" class="headline mt-5 text-[clamp(1.5rem,2.6vw,2.1rem)] leading-[0.95] text-paper">
+              {p.title}
+            </h2>
+          </div>
+        </div>
+        <div class="space-y-6 text-[1.08rem] leading-relaxed text-paper/85 sm:text-[1.22rem] lg:col-span-8" data-reveal>
+          {p.overview.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CHALLENGE & APPROACH ============ -->
+    <section class="relative overflow-hidden border-y border-line bg-ink py-16 sm:py-24 lg:py-28">
+      <div class="bg-dots mask-fade-b pointer-events-none absolute inset-0 opacity-20" aria-hidden="true"></div>
+      <div class="wrap relative grid gap-12 lg:grid-cols-12 lg:gap-10">
+        <div class="lg:col-span-5" data-reveal>
+          <p class="eyebrow">
+            <Star class="size-3 text-red" />
+            {t.project.challengeLabel}
+          </p>
+          <Star class="mt-8 size-9 text-red" />
+          <p class="mt-5 text-[clamp(1.5rem,2.7vw,2.35rem)] leading-[1.18] font-medium tracking-[-0.025em] text-paper">
+            {p.challenge}
+          </p>
+        </div>
+
+        <div class="lg:col-span-6 lg:col-start-7" data-reveal>
+          <p class="eyebrow">
+            <Star class="size-3 text-red" />
+            {t.project.approachLabel}
+          </p>
+          <ol class="mt-7 border-t border-line">
+            {
+              p.approach.map((item, index) => (
+                <li class="grid grid-cols-[auto_1fr] gap-5 border-b border-line py-5 sm:gap-7 sm:py-6">
+                  <span class="pt-1 font-mono text-[0.68rem] font-semibold tracking-[0.1em] text-red">
+                    0{index + 1}
+                  </span>
+                  <p class="text-[1rem] leading-relaxed text-paper/85 sm:text-[1.08rem]">{item}</p>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ OUTCOME & SCOPE ============ -->
+    <section class="py-16 sm:py-24">
+      <div class="wrap grid gap-5 lg:grid-cols-12">
+        <div class="relative overflow-hidden rounded-[2rem] bg-paper p-7 text-void sm:p-10 lg:col-span-7" data-reveal>
+          <Star class="pointer-events-none absolute -bottom-12 -right-10 size-52 text-void/[0.06]" />
+          <p class="font-mono text-[0.66rem] font-semibold tracking-[0.14em] text-void/65 uppercase">
+            ✦ {t.project.outcomeLabel}
+          </p>
+          <p class="mt-6 max-w-2xl text-[clamp(1.55rem,2.8vw,2.4rem)] leading-[1.16] font-medium tracking-[-0.025em] text-void">
+            {p.outcome}
+          </p>
+          <div class="mt-10 flex items-center gap-2.5 font-mono text-[0.64rem] font-medium tracking-[0.12em] text-void/65 uppercase">
+            <Star class="size-3 text-red" />
+            Atomic Studio × {p.title}
+          </div>
+        </div>
+
+        <div class="rounded-[2rem] border border-line bg-surface p-7 sm:p-10 lg:col-span-5" data-reveal>
+          <p class="eyebrow">
+            <Star class="size-3 text-red" />
+            {t.project.scopeLabel}
+          </p>
+          <ul class="mt-6">
+            {
+              p.scope.map((item) => (
+                <li class="flex items-start gap-3 border-b border-line py-4 text-[0.96rem] leading-snug text-paper/85 first:pt-0 last:border-b-0 last:pb-0">
+                  <Star class="mt-1.5 size-2.5 shrink-0 text-red" />
+                  <span>{item}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+
+      <div class="wrap mt-8">
+        <p
+          class="flex flex-col gap-2 rounded-2xl border border-dashed border-paper/20 bg-surface/40 px-5 py-4 text-[0.82rem] leading-relaxed text-muted sm:flex-row sm:items-start sm:gap-4"
+          data-reveal
+        >
+          <span class="font-mono text-[0.62rem] font-semibold tracking-[0.14em] text-acid uppercase">
+            {lang === 'id' ? 'Catatan draft' : 'Draft note'}
+          </span>
+          <span>{t.project.draftNote}</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ BACK / CTA ============ -->
+    <div class="wrap flex flex-wrap items-center justify-between gap-5 border-t border-line py-8">
+      <a href={workHref} class="btn btn-outline">
+        <span aria-hidden="true">←</span>
+        <span>{t.project.backToWork}</span>
+      </a>
+      <a
+        href={waProject}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="link-underline text-paper transition-colors duration-300 hover:text-red"
+      >
+        <span>{t.project.discuss}</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    <CtaBand lang={lang} />
+  </article>
+</BaseLayout>
+
+<style>
+  .project-head {
+    container-type: inline-size;
+  }
+</style>

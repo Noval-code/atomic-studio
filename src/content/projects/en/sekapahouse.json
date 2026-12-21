@@ -1,0 +1,31 @@
+{
+  "lang": "en",
+  "slug": "sekapahouse",
+  "title": "Sekapahouse",
+  "subtitle": "A digital home that keeps Sekapahouse’s character warm and personal.",
+  "tag": "Web Development",
+  "year": "2026",
+  "role": "Web Development",
+  "type": "Company Profile",
+  "featured": true,
+  "order": 1,
+  "summary": "A company profile website designed to introduce Sekapahouse clearly: a warm story, a simple flow, and a comfortable experience on every screen.",
+  "overview": [
+    "Sekapahouse needed a digital presence that could bring its story and values together without leaving visitors wandering. We turned that need into a clean, structured website that still feels close and personal.",
+    "The focus was never just the look. It was about helping visitors understand Sekapahouse within seconds—and know exactly what to do next."
+  ],
+  "challenge": "Keeping the brand’s character strong while making the phone experience feel just as comfortable as desktop—without sacrificing speed.",
+  "approach": [
+    "Reorganising information into a simple flow that is easy to scan.",
+    "Designing a responsive interface with large typography and generous breathing room.",
+    "Adding a clear contact path so visitors can reach out without friction."
+  ],
+  "outcome": "A fast, easy-to-update website that stays consistent across screen sizes.",
+  "scope": [
+    "Information structure & page flow",
+    "Responsive interface development",
+    "Performance & mobile optimisation",
+    "Direct contact integration"
+  ],
+  "cover": "sekapahouse"
+}

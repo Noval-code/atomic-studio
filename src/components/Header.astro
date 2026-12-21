@@ -1,0 +1,336 @@
+---
+import Logo from './Logo.astro';
+import Star from './Star.astro';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+import { ui, type Lang } from '../i18n/ui';
+import { alternatePath, normalizePath, route, type RouteKey } from '../i18n/routing';
+import { whatsappUrl } from '../i18n/whatsapp';
+import { SITE } from '../config/site';
+
+interface Props {
+  lang: Lang;
+  currentPath?: string;
+}
+
+const { lang, currentPath } = Astro.props;
+const t = ui[lang];
+const path = normalizePath(currentPath ?? Astro.url.pathname);
+const otherLang: Lang = lang === 'id' ? 'en' : 'id';
+const switchPath = alternatePath(path);
+const homeHref = route(lang, 'home');
+const waHref = whatsappUrl(lang);
+
+const navItems: { key: RouteKey; label: string; href: string; active: boolean }[] = (
+  [
+    ['home', t.nav.home],
+    ['services', t.nav.services],
+    ['work', t.nav.work],
+    ['contact', t.nav.contact],
+  ] as [RouteKey, string][]
+).map(([key, label]) => {
+  const href = route(lang, key);
+  const active =
+    key === 'home'
+      ? path === href
+      : key === 'work'
+        ? path === href || path.startsWith(href)
+        : path === href;
+  return { key, label, href, active };
+});
+---
+
+<header class="site-header" data-header>
+  <div class="wrap flex h-[4.5rem] items-center justify-between gap-4">
+    <a
+      href={homeHref}
+      class="shrink-0 transition-opacity duration-300 hover:opacity-80"
+      aria-label={`Atomic Studio — ${t.nav.home}`}
+    >
+      <Logo />
+    </a>
+
+    <nav
+      class="hidden items-center gap-0.5 rounded-full border border-line bg-surface/70 p-1.5 backdrop-blur-md lg:flex"
+      aria-label={t.common.menuLabel}
+    >
+      {
+        navItems.map((item) => (
+          <a
+            href={item.href}
+            aria-current={item.active ? 'page' : undefined}
+            class:list={[
+              'rounded-full px-4 py-2 text-[0.82rem] font-medium tracking-[0.01em] transition-colors duration-300',
+              item.active
+                ? 'bg-paper text-void'
+                : 'text-muted hover:bg-paper/5 hover:text-paper',
+            ]}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-2 sm:gap-2.5">
+      <div
+        class="hidden items-center gap-0.5 rounded-full border border-line bg-surface/70 p-1 font-mono text-[0.65rem] font-semibold tracking-[0.08em] lg:flex"
+        aria-label={t.common.language}
+      >
+        <span class="rounded-full bg-paper px-2.5 py-1.5 leading-none text-void" aria-current="true">
+          {lang.toUpperCase()}
+        </span>
+        <a
+          href={switchPath}
+          hreflang={otherLang}
+          lang={otherLang}
+          class="rounded-full px-2.5 py-1.5 leading-none text-muted transition-colors hover:text-paper"
+          aria-label={`${t.common.switchToLabel}: ${otherLang.toUpperCase()}`}
+        >
+          {otherLang.toUpperCase()}
+        </a>
+      </div>
+
+      <a
+        href={waHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-primary hidden min-h-[2.75rem]! px-5! sm:inline-flex"
+      >
+        <WhatsAppIcon class="size-4" text={t.common.chatWhatsApp} />
+        <span>{t.common.startProject}</span>
+      </a>
+
+      <button
+        type="button"
+        class="menu-trigger lg:hidden"
+        data-menu-open
+        aria-label={t.common.menuOpen}
+        aria-haspopup="dialog"
+        aria-controls="mobile-menu"
+      >
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<dialog id="mobile-menu" class="mobile-dialog lg:hidden" aria-labelledby="mobile-menu-title">
+  <div class="relative flex min-h-full flex-col overflow-hidden">
+    <div class="bg-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true"></div>
+    <div
+      class="pointer-events-none absolute -right-24 top-1/3 size-80 rounded-full bg-red/20 blur-[100px]"
+      aria-hidden="true"
+    >
+    </div>
+
+    <div class="wrap relative flex items-center justify-between py-5">
+      <a href={homeHref} aria-label={`Atomic Studio — ${t.nav.home}`}>
+        <Logo />
+      </a>
+      <button type="button" class="menu-close" data-menu-close aria-label={t.common.menuClose}>
+        <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <path d="M5 5l14 14M19 5 5 19"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="wrap relative flex flex-1 flex-col justify-between gap-10 pb-10 pt-6">
+      <nav aria-labelledby="mobile-menu-title">
+        <p id="mobile-menu-title" class="eyebrow mb-6">
+          <Star class="size-3 text-red" />
+          {t.common.menuLabel}
+        </p>
+        <ul class="border-t border-line">
+          {
+            navItems.map((item, index) => (
+              <li class="border-b border-line">
+                <a
+                  href={item.href}
+                  class="group flex items-center justify-between gap-4 py-5"
+                  aria-current={item.active ? 'page' : undefined}
+                  data-menu-link
+                >
+                  <span class="flex items-baseline gap-4">
+                    <span class="font-mono text-[0.65rem] tracking-[0.16em] text-red">
+                      0{index + 1}
+                    </span>
+                    <span
+                      class:list={[
+                        'headline text-[2.15rem] leading-none transition-colors duration-300 sm:text-[2.6rem]',
+                        item.active ? 'text-red' : 'text-paper group-hover:text-red',
+                      ]}
+                      style="font-stretch: 112%"
+                    >
+                      {item.label}
+                    </span>
+                  </span>
+                  <span class="font-mono text-lg text-red transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
+                    ↗
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div class="space-y-5">
+        <a
+          href={waHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary w-full"
+          data-menu-link
+        >
+          <WhatsAppIcon class="size-4" text={t.common.chatWhatsApp} />
+          <span>{t.common.chatWhatsApp}</span>
+        </a>
+
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <span class="font-mono text-[0.7rem] tracking-[0.06em] text-muted">
+            {SITE.whatsappDisplay}
+          </span>
+          <div
+            class="flex items-center gap-0.5 rounded-full border border-line p-1 font-mono text-[0.65rem] font-semibold tracking-[0.08em]"
+            aria-label={t.common.language}
+          >
+            <span class="rounded-full bg-paper px-2.5 py-1.5 leading-none text-void" aria-current="true">
+              {lang.toUpperCase()}
+            </span>
+            <a
+              href={switchPath}
+              hreflang={otherLang}
+              lang={otherLang}
+              class="rounded-full px-2.5 py-1.5 leading-none text-muted transition-colors hover:text-paper"
+              aria-label={`${t.common.switchToLabel}: ${otherLang.toUpperCase()}`}
+              data-menu-link
+            >
+              {otherLang.toUpperCase()}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid rgba(243, 238, 228, 0.1);
+    background: rgba(6, 6, 6, 0.72);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    transition:
+      background-color 0.35s ease,
+      border-color 0.35s ease,
+      box-shadow 0.35s ease;
+  }
+
+  .site-header.is-scrolled {
+    background: rgba(6, 6, 6, 0.92);
+    border-color: rgba(243, 238, 228, 0.16);
+    box-shadow: 0 18px 44px -28px rgba(0, 0, 0, 0.95);
+  }
+
+  .menu-trigger {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid rgba(243, 238, 228, 0.2);
+    border-radius: 999px;
+    background: rgba(17, 16, 16, 0.7);
+    transition:
+      border-color 0.3s ease,
+      background-color 0.3s ease;
+  }
+
+  .menu-trigger span {
+    display: block;
+    width: 1rem;
+    height: 1.5px;
+    border-radius: 999px;
+    background: var(--color-paper);
+    transition: transform 0.3s var(--ease-out-expo);
+  }
+
+  .menu-trigger:hover {
+    border-color: var(--color-red);
+    background: rgba(255, 34, 34, 0.12);
+  }
+
+  .menu-trigger:hover span:first-child {
+    transform: translateX(2px);
+  }
+
+  .menu-trigger:hover span:last-child {
+    transform: translateX(-2px);
+  }
+
+  @media (min-width: 1024px) {
+    .menu-trigger {
+      display: none;
+    }
+  }
+
+  .menu-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid rgba(243, 238, 228, 0.2);
+    border-radius: 999px;
+    color: var(--color-paper);
+    transition:
+      border-color 0.3s ease,
+      background-color 0.3s ease,
+      color 0.3s ease,
+      transform 0.3s var(--ease-out-expo);
+  }
+
+  .menu-close:hover {
+    border-color: var(--color-red);
+    background: var(--color-red);
+    color: var(--color-void);
+    transform: rotate(90deg);
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const dialog = document.getElementById('mobile-menu') as HTMLDialogElement | null;
+  const openButton = document.querySelector<HTMLButtonElement>('[data-menu-open]');
+
+  const syncHeader = () => {
+    header?.classList.toggle('is-scrolled', window.scrollY > 16);
+  };
+
+  syncHeader();
+  window.addEventListener('scroll', syncHeader, { passive: true });
+
+  if (dialog && openButton) {
+    openButton.addEventListener('click', () => {
+      if (!dialog.open) dialog.showModal();
+    });
+
+    dialog.querySelectorAll<HTMLElement>('[data-menu-close]').forEach((button) => {
+      button.addEventListener('click', () => dialog.close());
+    });
+
+    dialog.querySelectorAll<HTMLAnchorElement>('a[href]').forEach((link) => {
+      link.addEventListener('click', () => dialog.close());
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 1024 && dialog.open) dialog.close();
+    });
+  }
+</script>

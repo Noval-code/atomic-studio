@@ -1,0 +1,31 @@
+{
+  "lang": "id",
+  "slug": "sekapahouse",
+  "title": "Sekapahouse",
+  "subtitle": "Rumah digital yang membawa karakter Sekapahouse tetap terasa personal.",
+  "tag": "Web Development",
+  "year": "2026",
+  "role": "Web Development",
+  "type": "Company Profile",
+  "featured": true,
+  "order": 1,
+  "summary": "Website company profile yang dirancang untuk memperkenalkan Sekapahouse dengan jelas: cerita yang hangat, alur yang sederhana, dan pengalaman yang nyaman di semua layar.",
+  "overview": [
+    "Sekapahouse membutuhkan kehadiran digital yang mampu merangkum cerita dan nilai mereka tanpa membuat pengunjung tersesat. Kami menerjemahkan kebutuhan itu menjadi website yang bersih, terstruktur, dan tetap terasa dekat.",
+    "Fokus utamanya bukan sekadar tampilan, melainkan bagaimana pengunjung bisa memahami Sekapahouse dalam hitungan detik lalu tahu langkah berikutnya."
+  ],
+  "challenge": "Menjaga karakter brand tetap kuat sambil memastikan pengalaman di ponsel sama nyamannya dengan di desktop—tanpa mengorbankan kecepatan.",
+  "approach": [
+    "Menyusun ulang informasi ke dalam alur yang sederhana dan mudah dipindai.",
+    "Merancang antarmuka responsif dengan tipografi besar dan ruang napas yang cukup.",
+    "Menambahkan jalur kontak yang jelas agar pengunjung bisa langsung terhubung."
+  ],
+  "outcome": "Website yang cepat, mudah diperbarui, dan konsisten di berbagai ukuran layar.",
+  "scope": [
+    "Struktur informasi & alur halaman",
+    "Pengembangan antarmuka responsif",
+    "Optimasi performa & mobile",
+    "Integrasi tombol kontak langsung"
+  ],
+  "cover": "sekapahouse"
+}

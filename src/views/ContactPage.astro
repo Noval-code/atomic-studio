@@ -1,0 +1,184 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Star from '../components/Star.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+import { ui, type Lang } from '../i18n/ui';
+import { whatsappUrl } from '../i18n/whatsapp';
+import { SITE } from '../config/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const page = t.contact;
+const meta = t.meta.contact;
+const waHref = whatsappUrl(lang);
+---
+
+<BaseLayout lang={lang} title={meta.title} description={meta.description}>
+  <PageHeader label={page.heroLabel} description={page.heroDescription}>
+    <Fragment slot="title">
+      {page.heroTitleTop}
+      <span class="block text-red">{page.heroTitleAccent}</span>
+    </Fragment>
+  </PageHeader>
+
+  <section class="relative py-14 sm:py-20 lg:py-24" aria-labelledby="contact-steps-title">
+    <div class="wrap">
+      <div class="grid gap-12 lg:grid-cols-12 lg:gap-10 xl:gap-16">
+        <div class="lg:col-span-7">
+          <div data-reveal>
+            <p class="eyebrow">
+              <Star class="size-3 text-red" />
+              {page.stepsLabel}
+            </p>
+            <h2
+              id="contact-steps-title"
+              class="headline mt-5 text-[clamp(2.15rem,4.2vw,3.6rem)] leading-[0.95] text-paper"
+            >
+              {page.stepsTitle}
+            </h2>
+          </div>
+
+          <ol class="mt-9 border-t border-line">
+            {
+              page.steps.map((step, index) => (
+                <li
+                  class="grid grid-cols-[auto_1fr] gap-5 border-b border-line py-6 sm:gap-8 sm:py-7"
+                  data-reveal
+                  style={`--reveal-delay: ${index * 80}ms`}
+                >
+                  <span class="flex size-11 items-center justify-center rounded-full border border-red/40 bg-red/10 font-mono text-[0.68rem] font-bold text-red">
+                    {step.no}
+                  </span>
+                  <div>
+                    <h3 class="font-wide text-[1.18rem] leading-tight font-bold tracking-[0.01em] text-paper uppercase sm:text-[1.28rem]">
+                      {step.title}
+                    </h3>
+                    <p class="mt-2.5 max-w-xl text-[0.96rem] leading-relaxed text-muted">
+                      {step.text}
+                    </p>
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+
+          <div
+            class="relative mt-10 overflow-hidden rounded-[1.8rem] border border-line bg-surface p-6 sm:p-8"
+            data-reveal
+          >
+            <div class="bg-dots pointer-events-none absolute inset-0 opacity-15" aria-hidden="true"></div>
+            <div class="relative">
+              <p class="eyebrow">
+                <Star class="size-3 text-red" />
+                {page.checklistLabel}
+              </p>
+              <h3 class="font-wide mt-4 text-[1.18rem] leading-snug font-bold tracking-[0.01em] text-paper uppercase sm:text-[1.3rem]">
+                {page.checklistTitle}
+              </h3>
+              <ul class="mt-5 grid gap-3.5 sm:grid-cols-2 sm:gap-x-8">
+                {page.checklist.map((item) => (
+                  <li class="flex items-start gap-3 text-[0.93rem] leading-snug text-paper/85">
+                    <span class="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-acid text-void">
+                      <svg viewBox="0 0 16 16" class="size-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3.5 8.5 6.5 11.5 12.5 4.5"></path>
+                      </svg>
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <p class="mt-6 border-t border-line pt-5 text-[0.83rem] leading-relaxed text-muted">
+                {page.availabilityNote}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="lg:col-span-5" aria-label={page.directLabel} data-reveal style="--reveal-delay: 120ms">
+          <div class="lg:sticky lg:top-28">
+            <div class="relative overflow-hidden rounded-[2rem] border border-red/30 bg-red p-7 text-void shadow-[0_30px_90px_-40px_rgba(255,34,34,0.65)] sm:rounded-[2.4rem] sm:p-9">
+              <div
+                class="pointer-events-none absolute inset-0 opacity-[0.12]"
+                style="background-image: repeating-linear-gradient(135deg, #000 0 2px, transparent 2px 24px);"
+                aria-hidden="true"
+              >
+              </div>
+              <Star class="pointer-events-none absolute -bottom-16 -right-14 size-64 text-void/10" />
+
+              <div class="relative flex items-center justify-between gap-4">
+                <span class="inline-flex items-center gap-2.5 font-mono text-[0.66rem] font-bold tracking-[0.14em] uppercase">
+                  <span class="relative flex size-2">
+                    <span class="absolute inline-flex size-full animate-ping rounded-full bg-void opacity-50"></span>
+                    <span class="relative inline-flex size-2 rounded-full bg-void"></span>
+                  </span>
+                  {page.directLabel}
+                </span>
+                <span class="flex size-11 items-center justify-center rounded-full border border-void/20 bg-void/10">
+                  <WhatsAppIcon class="size-5" text="WhatsApp" />
+                </span>
+              </div>
+
+              <p class="relative mt-12 font-mono text-[0.64rem] font-semibold tracking-[0.14em] text-void/70 uppercase">
+                {page.numberLabel}
+              </p>
+              <p class="font-wide relative mt-2 text-[clamp(1.8rem,3.3vw,2.55rem)] leading-[1.04] font-extrabold tracking-[-0.03em]">
+                {SITE.whatsappDisplay}
+              </p>
+              <p class="relative mt-5 max-w-sm text-[0.95rem] leading-relaxed text-void/80">
+                {page.cardNote}
+              </p>
+
+              <div class="relative mt-8 flex flex-col gap-3">
+                <a
+                  href={waHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-dark w-full"
+                >
+                  <WhatsAppIcon class="size-4" text={t.common.chatWhatsApp} />
+                  <span>{page.chatCta}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+
+                <button
+                  type="button"
+                  class="copy-btn btn w-full border-void/25 bg-transparent text-void hover:border-void hover:bg-void/10"
+                  data-copy={SITE.whatsappDisplay}
+                  data-copied={page.copied}
+                  data-copy-error={page.copyError}
+                >
+                  <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="11" height="11" rx="2.5"></rect>
+                    <path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"></path>
+                  </svg>
+                  <span data-copy-label aria-live="polite">{page.copyCta}</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-surface px-5 py-4 font-mono text-[0.62rem] tracking-[0.12em] text-muted uppercase">
+              <span class="flex items-center gap-2">
+                <span class="size-1.5 rounded-full bg-acid"></span>
+                WhatsApp
+              </span>
+              <span>Atomic Studio // 001</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .copy-btn.is-copied {
+    border-color: var(--color-paper);
+    background: var(--color-paper);
+    color: var(--color-void);
+  }
+</style>

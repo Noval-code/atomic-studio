@@ -1,0 +1,17 @@
+{
+  "lang": "en",
+  "slug": "mobile-app",
+  "order": 2,
+  "icon": "mobile",
+  "title": "Mobile App Development",
+  "tagline": "Apps people actually enjoy using every day.",
+  "summary": "Lightweight Android and iOS apps that are intuitive and designed around real user needs.",
+  "description": "From the first idea to an app people can download, we handle user flows, interface, and backend integrations. Our focus: apps that feel simple on the surface, even when the machinery underneath is complex.",
+  "deliverables": [
+    "Android & iOS apps",
+    "User flows & prototypes",
+    "API & notification integrations",
+    "Supporting admin dashboard",
+    "Store release preparation"
+  ]
+}

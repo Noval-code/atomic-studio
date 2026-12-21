@@ -1,0 +1,17 @@
+{
+  "lang": "id",
+  "slug": "web-development",
+  "order": 1,
+  "icon": "web",
+  "title": "Pengembangan Web",
+  "tagline": "Website yang bukan cuma bagus dilihat.",
+  "summary": "Company profile, landing page, sampai web app yang cepat, responsif, dan siap tumbuh bersama bisnis kamu.",
+  "description": "Kami membangun website dari fondasi yang benar: struktur konten yang jelas, performa yang cepat, dan pengalaman yang nyaman di semua ukuran layar. Cocok untuk company profile, landing page peluncuran produk, portal, hingga web app dengan alur kerja khusus.",
+  "deliverables": [
+    "Company profile & landing page",
+    "Web app & dashboard",
+    "Integrasi API & pembayaran",
+    "Optimasi performa & SEO dasar",
+    "Tampilan responsif di semua perangkat"
+  ]
+}

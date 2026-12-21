@@ -1,0 +1,79 @@
+---
+import Star from './Star.astro';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+import { ui, type Lang } from '../i18n/ui';
+import { whatsappUrl } from '../i18n/whatsapp';
+import { SITE } from '../config/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const cta = t.home.cta;
+const [titleLead, ...rest] = cta.title.split('? ');
+const titleRest = rest.join('? ');
+const waHref = whatsappUrl(lang);
+---
+
+<section class="wrap pb-6 pt-10 sm:pb-10 sm:pt-14" aria-labelledby="cta-title">
+  <div
+    class="relative overflow-hidden rounded-[2rem] border border-red/40 bg-red px-6 py-12 text-void sm:rounded-[2.75rem] sm:px-10 sm:py-16 lg:px-16 lg:py-20"
+    data-reveal
+  >
+    <div
+      class="pointer-events-none absolute inset-0 opacity-[0.12]"
+      style="background-image: repeating-linear-gradient(135deg, #000 0 2px, transparent 2px 26px);"
+      aria-hidden="true"
+    >
+    </div>
+    <Star
+      class="pointer-events-none absolute -bottom-20 -right-12 size-72 text-void/10 sm:size-[26rem]"
+    />
+
+    <div class="relative grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-8">
+      <div class="lg:col-span-8">
+        <p class="font-mono text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-void/70">
+          ✦ {cta.eyebrow}
+        </p>
+        <h2
+          id="cta-title"
+          class="headline mt-5 text-[clamp(2.25rem,5.5vw,5.2rem)] leading-[0.9] text-void"
+        >
+          {
+            titleRest ? (
+              <>
+                {titleLead}?<br />
+                <span class="text-paper" style="text-shadow: 4px 4px 0 var(--color-void);">
+                  {titleRest}
+                </span>
+              </>
+            ) : (
+              titleLead
+            )
+          }
+        </h2>
+      </div>
+
+      <div class="lg:col-span-4">
+        <p class="text-[0.98rem] leading-relaxed text-void/80">{cta.text}</p>
+        <div class="mt-7 flex flex-col items-start gap-3">
+          <a
+            href={waHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-dark w-full sm:w-auto"
+          >
+            <WhatsAppIcon class="size-4" text={t.common.chatWhatsApp} />
+            <span>{cta.button}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <span class="font-mono text-[0.68rem] font-medium tracking-[0.08em] text-void/70">
+            {SITE.whatsappDisplay}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

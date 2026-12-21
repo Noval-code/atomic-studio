@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import FeaturedProjectCard from '../components/FeaturedProjectCard.astro';
+import Star from '../components/Star.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { ui, type Lang } from '../i18n/ui';
+import { whatsappUrl } from '../i18n/whatsapp';
+import { getProjects } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const page = t.work;
+const projects = await getProjects(lang);
+const meta = t.meta.work;
+const waHref = whatsappUrl(lang);
+const count = String(projects.length).padStart(2, '0');
+---
+
+<BaseLayout lang={lang} title={meta.title} description={meta.description}>
+  <PageHeader label={page.heroLabel} description={page.heroDescription}>
+    <Fragment slot="title">
+      {page.heroTitleTop}
+      <span class="block text-red">{page.heroTitleAccent}</span>
+    </Fragment>
+    <div slot="aside" class="mt-7 inline-flex items-center gap-4 rounded-2xl border border-line bg-surface/70 px-5 py-3.5">
+      <span class="font-wide text-[2rem] leading-none font-extrabold text-paper">{count}</span>
+      <span class="font-mono text-[0.64rem] leading-relaxed tracking-[0.12em] text-muted uppercase">
+        {page.countLabel}
+      </span>
+      <span class="ml-1 size-2 rounded-full bg-acid"></span>
+    </div>
+  </PageHeader>
+
+  <section class="relative py-14 sm:py-20 lg:py-24" aria-label={page.heroLabel}>
+    <div class="wrap">
+      <div class="space-y-5 sm:space-y-6">
+        {
+          projects.map((project, index) => (
+            <FeaturedProjectCard
+              project={project}
+              lang={lang}
+              index={String(index + 1).padStart(2, '0')}
+            />
+          ))
+        }
+
+        <article
+          class="relative overflow-hidden rounded-[1.8rem] border border-dashed border-paper/25 bg-surface/50 p-7 sm:rounded-[2.25rem] sm:p-10 lg:p-12"
+          data-reveal
+        >
+          <div class="bg-dots pointer-events-none absolute inset-0 opacity-15" aria-hidden="true"></div>
+          <Star class="pointer-events-none absolute -bottom-10 -right-8 size-56 text-red/10 sm:size-72" />
+
+          <div class="relative grid gap-8 lg:grid-cols-12 lg:items-center">
+            <div class="lg:col-span-8">
+              <p class="eyebrow">
+                <Star class="size-3 text-red" />
+                {page.next.label}
+              </p>
+              <h2 class="headline mt-5 max-w-2xl text-[clamp(2rem,4.1vw,3.5rem)] leading-[0.95] text-paper">
+                {page.next.title}
+              </h2>
+              <p class="mt-4 max-w-xl text-[0.98rem] leading-relaxed text-muted">
+                {page.next.text}
+              </p>
+            </div>
+            <div class="lg:col-span-4 lg:justify-self-end">
+              <a
+                href={waHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary w-full sm:w-auto"
+              >
+                <WhatsAppIcon class="size-4" text={t.common.chatWhatsApp} />
+                <span>{page.next.cta}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} />
+</BaseLayout>

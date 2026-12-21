@@ -1,0 +1,17 @@
+{
+  "lang": "id",
+  "slug": "mobile-app",
+  "order": 2,
+  "icon": "mobile",
+  "title": "Aplikasi Mobile",
+  "tagline": "Aplikasi yang enak dipakai setiap hari.",
+  "summary": "Aplikasi Android dan iOS yang ringan, intuitif, dan dirancang untuk kebutuhan nyata pengguna.",
+  "description": "Dari ide di kepala sampai aplikasi yang bisa diunduh, kami mengerjakan alur pengguna, antarmuka, hingga integrasi backend. Fokus kami: aplikasi yang terasa sederhana di permukaan meski kompleks di belakang.",
+  "deliverables": [
+    "Aplikasi Android & iOS",
+    "Alur pengguna & prototipe",
+    "Integrasi API & notifikasi",
+    "Dashboard admin pendukung",
+    "Persiapan rilis ke store"
+  ]
+}

@@ -1,0 +1,451 @@
+---
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+  class?: string;
+  label?: string;
+}
+
+const { lang = 'id', class: className = '', label = 'Sekapahouse' } = Astro.props;
+const uid = Math.random().toString(36).slice(2, 8);
+
+const copy =
+  lang === 'id'
+    ? {
+        url: 'sekapahouse — pratinjau',
+        caseLabel: 'Studi kasus 01',
+        nav: ['Beranda', 'Ruang', 'Cerita', 'Kontak'],
+        navCta: 'Mulai ngobrol',
+        kicker: 'Ruang untuk pulang',
+        titleLead: 'Rumah bukan cuma tempat.',
+        titleAccent: 'Ia cerita.',
+        body: 'Ruang digital yang hangat dan tenang, dibuat untuk membuat siapa pun betah berlama-lama.',
+        cta: 'Jelajahi Sekapahouse',
+        foot: ['01 / Ruang', '02 / Cerita', '03 / Kontak'],
+      }
+    : {
+        url: 'sekapahouse — preview',
+        caseLabel: 'Case study 01',
+        nav: ['Home', 'Spaces', 'Stories', 'Contact'],
+        navCta: 'Start a chat',
+        kicker: 'A place to come home to',
+        titleLead: 'A home is more than a place.',
+        titleAccent: 'It’s a story.',
+        body: 'A warm, calm digital space made to make anyone feel at ease and want to stay a little longer.',
+        cta: 'Explore Sekapahouse',
+        foot: ['01 / Spaces', '02 / Stories', '03 / Contact'],
+      };
+---
+
+<div class:list={['pcover', className]} role="img" aria-label={label}>
+  <div class="pcover__bar">
+    <div class="pcover__dots">
+      <i></i><i></i><i></i>
+    </div>
+    <div class="pcover__url">{copy.url}</div>
+    <div class="pcover__case">{copy.caseLabel}</div>
+  </div>
+
+  <div class="pcover__site">
+    <div class="pcover__nav">
+      <div class="pcover__logo">Sekapa<em>house</em></div>
+      <div class="pcover__links">
+        {copy.nav.map((item) => <span>{item}</span>)}
+      </div>
+      <div class="pcover__navcta">{copy.navCta} <span>↗</span></div>
+    </div>
+
+    <div class="pcover__hero">
+      <div class="pcover__copy">
+        <div class="pcover__kicker"><i></i>{copy.kicker}</div>
+        <div class="pcover__title">
+          {copy.titleLead} <em>{copy.titleAccent}</em>
+        </div>
+        <p class="pcover__body">{copy.body}</p>
+        <div class="pcover__btn">{copy.cta} <span>→</span></div>
+      </div>
+
+      <div class="pcover__art">
+        <svg viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <clipPath id={`inner-arch-${uid}`}>
+              <path d="M104 396 V200 A86 86 0 0 1 276 200 V396 Z"></path>
+            </clipPath>
+            <linearGradient id={`ball-${uid}`} x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffd6a8"></stop>
+              <stop offset="0.45" stop-color="#d46b3f"></stop>
+              <stop offset="1" stop-color="#7a2d18"></stop>
+            </linearGradient>
+          </defs>
+
+          <circle cx="356" cy="76" r="42" fill="#d46b3f"></circle>
+          <circle
+            cx="356"
+            cy="76"
+            r="60"
+            stroke="#1f2e24"
+            stroke-opacity="0.24"
+            stroke-width="1"
+            stroke-dasharray="3 7"></circle>
+
+          <ellipse cx="190" cy="400" rx="150" ry="12" fill="#1f2e24" fill-opacity="0.13"></ellipse>
+
+          <path d="M62 396 V184 A128 128 0 0 1 318 184 V396 Z" fill="#1f2e24"></path>
+
+          <path d="M104 396 V200 A86 86 0 0 1 276 200 V396 Z" fill="#efe5d4"></path>
+          <g clip-path={`url(#inner-arch-${uid})`}>
+            <circle cx="190" cy="228" r="54" fill="#d46b3f"></circle>
+            <rect x="104" y="302" width="172" height="94" fill="#cdbea6"></rect>
+            <path d="M104 322H276M104 344H276M104 368H276" stroke="#b4a48b" stroke-width="1.2"></path>
+            <path
+              d="M128 396 V210 A62 62 0 0 1 252 210 V396"
+              stroke="#1f2e24"
+              stroke-opacity="0.28"
+              stroke-width="1.2"></path>
+          </g>
+
+          <path d="M84 396 H296 V384 H84 Z" fill="#1f2e24"></path>
+          <path d="M112 384 H268 V370 H112 Z" fill="#1f2e24"></path>
+          <path d="M140 370 H240 V358 H140 Z" fill="#1f2e24"></path>
+
+          <g>
+            <path d="M44 380 C20 344 22 318 44 292 C52 326 54 350 44 380 Z" fill="#55664f"></path>
+            <path d="M48 380 C66 346 86 334 108 334 C92 356 74 370 48 380 Z" fill="#55664f"></path>
+            <path d="M40 380 C18 364 10 344 10 320 C28 336 38 354 40 380 Z" fill="#71806a"></path>
+            <rect x="38" y="374" width="28" height="32" rx="5" fill="#1f2e24"></rect>
+          </g>
+
+          <circle cx="346" cy="152" r="24" fill={`url(#ball-${uid})`}></circle>
+          <circle cx="338" cy="142" r="5" fill="#ffffff" fill-opacity="0.55"></circle>
+
+          <path
+            d="M72 74 C75 88 80 93 94 96 C80 99 75 104 72 118 C69 104 64 99 50 96 C64 93 69 88 72 74 Z"
+            fill="#d46b3f"></path>
+        </svg>
+      </div>
+    </div>
+
+    <div class="pcover__foot">
+      {copy.foot.map((item) => <span>{item}</span>)}
+      <span class="pcover__copyright">Sekapahouse © 2026</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .pcover {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 1.35rem;
+    background: #111010;
+    box-shadow: 0 30px 70px -40px rgba(0, 0, 0, 0.85);
+  }
+
+  .pcover__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2cqw;
+    padding: 1.25cqw 2.2cqw;
+    background: #131211;
+    color: #a8a095;
+    font-family: var(--font-mono);
+    font-size: 1cqw;
+    line-height: 1;
+    letter-spacing: 0.08em;
+  }
+
+  .pcover__dots {
+    display: flex;
+    align-items: center;
+    gap: 0.7cqw;
+    flex: 1 1 0;
+  }
+
+  .pcover__dots i {
+    display: block;
+    width: 1.05cqw;
+    height: 1.05cqw;
+    border-radius: 999px;
+    background: #ff2222;
+  }
+
+  .pcover__dots i:nth-child(2) {
+    background: #f3eee4;
+    opacity: 0.7;
+  }
+
+  .pcover__dots i:nth-child(3) {
+    background: #55664f;
+  }
+
+  .pcover__url {
+    padding: 0.55cqw 2.4cqw;
+    border: 1px solid rgba(243, 238, 228, 0.1);
+    border-radius: 999px;
+    background: rgba(243, 238, 228, 0.04);
+    font-size: 0.95cqw;
+    white-space: nowrap;
+  }
+
+  .pcover__case {
+    flex: 1 1 0;
+    text-align: right;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+  }
+
+  .pcover__site {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 2.2cqw 3.6cqw 2cqw;
+    background:
+      radial-gradient(circle at 82% 18%, rgba(212, 107, 63, 0.14), transparent 32%),
+      #e9e0d0;
+    color: #1d2a22;
+  }
+
+  .pcover__nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2cqw;
+    padding-bottom: 1.7cqw;
+    border-bottom: 1px solid rgba(29, 42, 34, 0.18);
+  }
+
+  .pcover__logo {
+    font-family: var(--font-serif);
+    font-size: 3.15cqw;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  .pcover__logo em {
+    font-style: italic;
+    color: #b5562f;
+  }
+
+  .pcover__links {
+    display: flex;
+    align-items: center;
+    gap: 2.3cqw;
+    font-size: 1.1cqw;
+    font-weight: 500;
+    color: rgba(29, 42, 34, 0.76);
+    white-space: nowrap;
+  }
+
+  .pcover__navcta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6cqw;
+    padding: 0.95cqw 1.7cqw;
+    border-radius: 999px;
+    background: #1f2e24;
+    color: #f3eee4;
+    font-family: var(--font-mono);
+    font-size: 0.85cqw;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .pcover__navcta span {
+    color: #e08a5f;
+  }
+
+  .pcover__hero {
+    display: grid;
+    flex: 1;
+    grid-template-columns: 1.06fr 0.94fr;
+    align-items: center;
+    gap: 1.4cqw;
+    padding: 2.4cqw 0 1.6cqw;
+  }
+
+  .pcover__copy {
+    min-width: 0;
+  }
+
+  .pcover__kicker {
+    display: flex;
+    align-items: center;
+    gap: 0.8cqw;
+    font-family: var(--font-mono);
+    font-size: 0.95cqw;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #7c4b33;
+  }
+
+  .pcover__kicker i {
+    width: 1.9cqw;
+    height: 1px;
+    background: #b5562f;
+  }
+
+  .pcover__title {
+    margin-top: 1.7cqw;
+    font-family: var(--font-serif);
+    font-size: 5.8cqw;
+    font-weight: 400;
+    line-height: 0.97;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .pcover__title em {
+    display: block;
+    font-style: italic;
+    color: #b5562f;
+  }
+
+  .pcover__body {
+    max-width: 37cqw;
+    margin-top: 1.9cqw;
+    font-size: 1.25cqw;
+    line-height: 1.55;
+    color: rgba(29, 42, 34, 0.72);
+  }
+
+  .pcover__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9cqw;
+    margin-top: 2.4cqw;
+    padding: 1.25cqw 2.1cqw;
+    border-radius: 999px;
+    background: #1f2e24;
+    color: #f3eee4;
+    font-family: var(--font-mono);
+    font-size: 0.95cqw;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .pcover__btn span {
+    color: #e08a5f;
+    font-size: 1.25cqw;
+  }
+
+  .pcover__art {
+    min-width: 0;
+  }
+
+  .pcover__art svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .pcover__foot {
+    display: flex;
+    align-items: center;
+    gap: 2.6cqw;
+    padding-top: 1.5cqw;
+    border-top: 1px solid rgba(29, 42, 34, 0.18);
+    font-family: var(--font-mono);
+    font-size: 0.82cqw;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(29, 42, 34, 0.62);
+    white-space: nowrap;
+  }
+
+  .pcover__copyright {
+    margin-left: auto;
+  }
+
+  @container (max-width: 540px) {
+    .pcover__links,
+    .pcover__navcta,
+    .pcover__body {
+      display: none;
+    }
+
+    .pcover__bar {
+      padding: 1.8cqw 3cqw;
+      font-size: 1.5cqw;
+    }
+
+    .pcover__dots {
+      gap: 1cqw;
+    }
+
+    .pcover__dots i {
+      width: 1.5cqw;
+      height: 1.5cqw;
+    }
+
+    .pcover__url {
+      padding: 0.8cqw 3cqw;
+      font-size: 1.35cqw;
+    }
+
+    .pcover__site {
+      padding: 3cqw 4.2cqw 2.6cqw;
+    }
+
+    .pcover__logo {
+      font-size: 4.6cqw;
+    }
+
+    .pcover__nav {
+      padding-bottom: 2.2cqw;
+    }
+
+    .pcover__hero {
+      gap: 2.4cqw;
+      padding: 3.4cqw 0 2.4cqw;
+    }
+
+    .pcover__kicker {
+      font-size: 1.35cqw;
+      gap: 1cqw;
+    }
+
+    .pcover__kicker i {
+      width: 2.6cqw;
+    }
+
+    .pcover__title {
+      margin-top: 2.2cqw;
+      font-size: 6.7cqw;
+    }
+
+    .pcover__btn {
+      margin-top: 3cqw;
+      padding: 1.7cqw 2.8cqw;
+      font-size: 1.3cqw;
+    }
+
+    .pcover__btn span {
+      font-size: 1.7cqw;
+    }
+
+    .pcover__foot {
+      gap: 4cqw;
+      padding-top: 2cqw;
+      font-size: 1.2cqw;
+    }
+
+    .pcover__foot span:nth-child(2),
+    .pcover__foot span:nth-child(3) {
+      display: none;
+    }
+  }
+</style>
