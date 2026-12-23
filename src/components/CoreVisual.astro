@@ -2,42 +2,18 @@
 import Star from './Star.astro';
 
 interface Props {
-  panelTitle: string;
-  topRight: string;
-  bottomLeft: string;
   sticker: string;
   alt: string;
 }
 
-const { panelTitle, topRight, bottomLeft, sticker, alt } = Astro.props;
+const { sticker, alt } = Astro.props;
 const uid = Math.random().toString(36).slice(2, 8);
 const circularText =
   'ATOMIC STUDIO ✦ SOFTWARE HOUSE ✦ ATOMIC STUDIO ✦ SOFTWARE HOUSE ✦ ATOMIC STUDIO ✦ SOFTWARE HOUSE ✦ ';
 ---
 
 <div class="rise relative mx-auto w-full max-w-[35rem]" style="animation-delay: 260ms" role="img" aria-label={alt}>
-  <div
-    class="relative aspect-square overflow-hidden rounded-[2.25rem] border border-line bg-[#090808] sm:rounded-[2.75rem]"
-  >
-    <div class="bg-grid-sm absolute inset-0 opacity-50" aria-hidden="true"></div>
-    <div
-      class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,34,34,0.26)_0%,rgba(255,34,34,0.07)_40%,transparent_70%)]"
-      aria-hidden="true"
-    >
-    </div>
-
-    <div
-      class="absolute inset-x-0 top-0 z-10 flex items-center justify-between gap-3 p-5 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-paper/60 sm:p-6 sm:text-[0.64rem]"
-    >
-      <span class="flex items-center gap-2">
-        <span class="size-1.5 rounded-full bg-acid"></span>
-        {panelTitle}
-      </span>
-      <span>{topRight}</span>
-    </div>
-
-    <div class="absolute left-1/2 top-1/2 w-[94%] -translate-x-1/2 -translate-y-1/2">
-      <svg viewBox="0 0 640 640" class="h-auto w-full overflow-visible" aria-hidden="true">
+  <svg viewBox="0 0 640 640" class="h-auto w-full overflow-visible" aria-hidden="true">
         <defs>
           <radialGradient id={`glow-${uid}`} cx="50%" cy="50%" r="50%">
             <stop offset="0%" stop-color="#ff5538" stop-opacity="0.5"></stop>
@@ -172,30 +148,10 @@ const circularText =
           <circle cx="540" cy="112" r="1.8" fill="#d8ff47"></circle>
           <circle cx="96" cy="470" r="1.6"></circle>
         </g>
-      </svg>
-    </div>
-
-    <div
-      class="pointer-events-none absolute left-4 top-14 z-10 hidden h-6 w-6 border-l border-t border-red/70 sm:block"
-      aria-hidden="true"
-    >
-    </div>
-    <div
-      class="pointer-events-none absolute bottom-16 right-4 z-10 hidden h-6 w-6 border-b border-r border-red/70 sm:block"
-      aria-hidden="true"
-    >
-    </div>
-
-    <div
-      class="absolute inset-x-0 bottom-0 z-10 flex items-center justify-between gap-3 p-5 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-paper/60 sm:p-6 sm:text-[0.64rem]"
-    >
-      <span>{bottomLeft}</span>
-      <span class="hidden sm:inline">© 2026</span>
-    </div>
-  </div>
+  </svg>
 
   <div
-    class="core-sticker absolute -bottom-4 left-4 z-20 hidden items-center gap-2 rounded-full border border-void bg-acid px-4 py-2.5 font-mono text-[0.64rem] font-semibold uppercase tracking-[0.09em] text-void shadow-[4px_4px_0_#060606] sm:inline-flex"
+    class="core-sticker absolute bottom-2 left-2 z-20 hidden items-center gap-2 rounded-full border border-void bg-acid px-4 py-2.5 font-mono text-[0.64rem] font-semibold uppercase tracking-[0.09em] text-void shadow-[4px_4px_0_#060606] sm:inline-flex"
   >
     <Star class="size-3" />
     {sticker}

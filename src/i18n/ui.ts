@@ -12,7 +12,7 @@ const id = {
     menuLabel: 'Menu navigasi',
     language: 'Bahasa',
     switchToLabel: 'Ganti bahasa',
-    startProject: 'Mulai Proyek',
+    startProject: 'Konsultasi Gratis',
     chatWhatsApp: 'Chat WhatsApp',
     viewWork: 'Lihat Portofolio',
     allServices: 'Semua layanan',
@@ -48,7 +48,6 @@ const id = {
   },
   home: {
     hero: {
-      eyebrow: 'Software house — Indonesia',
       titleTop: 'Inti kecil.',
       titleAccent: 'Dampak',
       titleBottom: 'Besar.',
@@ -57,9 +56,6 @@ const id = {
       primaryCta: 'Diskusikan Proyek',
       secondaryCta: 'Lihat Portofolio',
       scroll: 'Gulir untuk menjelajah',
-      panelTitle: 'Atomic core / 001',
-      panelTopRight: 'ID ↔ EN',
-      panelBottomLeft: 'Web · Mobile · Custom',
       panelSticker: 'Presisi di tiap detail',
       alt: 'Ilustrasi bintang atomik merah dengan orbit dan cincin berputar khas Atomic Studio',
     },
@@ -282,7 +278,7 @@ const en: UI = {
     menuLabel: 'Navigation menu',
     language: 'Language',
     switchToLabel: 'Switch language',
-    startProject: 'Start a Project',
+    startProject: 'Free Consultation',
     chatWhatsApp: 'Chat on WhatsApp',
     viewWork: 'View Portfolio',
     allServices: 'All services',
@@ -318,7 +314,6 @@ const en: UI = {
   },
   home: {
     hero: {
-      eyebrow: 'Software house — Indonesia',
       titleTop: 'Small core.',
       titleAccent: 'Massive',
       titleBottom: 'impact.',
@@ -327,9 +322,6 @@ const en: UI = {
       primaryCta: 'Discuss Your Project',
       secondaryCta: 'View Portfolio',
       scroll: 'Scroll to explore',
-      panelTitle: 'Atomic core / 001',
-      panelTopRight: 'ID ↔ EN',
-      panelBottomLeft: 'Web · Mobile · Custom',
       panelSticker: 'Precision in every detail',
       alt: 'Red atomic star illustration with orbits and spinning rings for Atomic Studio',
     },
