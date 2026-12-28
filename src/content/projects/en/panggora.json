@@ -1,0 +1,56 @@
+{
+  "lang": "en",
+  "slug": "panggora",
+  "title": "Panggora",
+  "tag": "Product Development",
+  "type": "Web App",
+  "featured": true,
+  "draft": true,
+  "order": 3,
+  "subtitle": "A property and billing management platform in one place.",
+  "summary": "An app for managing properties, tenants, occupancy, payments, and financial reports.",
+  "overview": [
+    "Panggora supports boarding houses, apartments, rental homes, and commercial properties.",
+    "The platform brings together tenant data, occupancy, bills, expenses, and payments."
+  ],
+  "challenge": "Property managers need to track room status and payments across operational records.",
+  "approach": [
+    "Organize property, room, and tenant data.",
+    "Provide billing, payment, and expense records.",
+    "Show occupancy summaries and financial reports."
+  ],
+  "outcome": "A property management dashboard with occupancy, billing, and financial summaries.",
+  "scope": [
+    "Property and room management",
+    "Tenant records and occupancy",
+    "Billing and payments",
+    "Expenses and financial reports"
+  ],
+  "features": [
+    {
+      "title": "Properties and rooms",
+      "description": "Property and room records are grouped to help managers review available units."
+    },
+    {
+      "title": "Tenants and occupancy",
+      "description": "Tenant records and occupancy status support monitoring of room use."
+    },
+    {
+      "title": "Billing and reports",
+      "description": "Bills, payments, and expenses are summarized in operational views and financial reports."
+    }
+  ],
+  "image": "/project/3.panggora.png",
+  "live": "https://panggora.my.id/",
+  "technologies": [
+    "Svelte",
+    "Bun",
+    "TypeScript",
+    "Hono",
+    "Zod",
+    "PostgreSQL",
+    "Neon",
+    "Tailwind CSS",
+    "Cloudflare Workers"
+  ]
+}

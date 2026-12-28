@@ -1,0 +1,52 @@
+{
+  "lang": "en",
+  "slug": "cekwa",
+  "title": "Cekwa.id",
+  "tag": "Product Development",
+  "type": "Web App",
+  "featured": true,
+  "draft": true,
+  "order": 5,
+  "subtitle": "A platform for WhatsApp account analysis and business activity management.",
+  "summary": "A web app for WhatsApp account analysis, security recommendations, and business broadcast management.",
+  "overview": [
+    "Cekwa.id provides WhatsApp account analysis information for business needs.",
+    "The platform also covers account security recommendations and broadcast activity management."
+  ],
+  "challenge": "Business teams need a clear view of account status and communication activity.",
+  "approach": [
+    "Present account analysis results in a web interface.",
+    "Display account security recommendations.",
+    "Provide a view for managing business broadcast activity."
+  ],
+  "outcome": "A web platform combining account information with business communication activity management.",
+  "scope": [
+    "WhatsApp account analysis",
+    "Account security recommendations",
+    "Broadcast activity management",
+    "Web interface and backend services"
+  ],
+  "features": [
+    {
+      "title": "Account analysis",
+      "description": "The web interface presents WhatsApp account analysis information."
+    },
+    {
+      "title": "Security recommendations",
+      "description": "Recommendations help users understand account security conditions."
+    },
+    {
+      "title": "Activity management",
+      "description": "The interface provides a view for managing business broadcast activity."
+    }
+  ],
+  "image": "/project/5.cekwa.id.png",
+  "live": "https://cekwa.id/",
+  "technologies": [
+    "Next.js",
+    "TypeScript",
+    "Go",
+    "Whatsmeow",
+    "PostgreSQL"
+  ]
+}

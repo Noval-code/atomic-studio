@@ -1,0 +1,34 @@
+---
+import { testimonials } from '../content/testimonials';
+import type { Lang } from '../i18n/ui';
+import Star from './Star.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const visible = testimonials.filter((item) => item.approved || import.meta.env.DEV);
+const copy = lang === 'id'
+  ? { label: 'Testimoni', title: 'Kata klien.', pending: 'Draf untuk persetujuan klien' }
+  : { label: 'Testimonials', title: 'Client perspectives.', pending: 'Draft awaiting client approval' };
+---
+
+{visible.length > 0 && (
+  <section class="border-y border-line bg-ink py-16 sm:py-24" aria-labelledby="testimonials-title">
+    <div class="wrap">
+      <p class="eyebrow"><Star class="size-3 text-red" /> {copy.label}</p>
+      <h2 id="testimonials-title" class="headline mt-5 text-[clamp(2rem,4vw,3.6rem)] leading-tight text-paper">{copy.title}</h2>
+      <div class="mt-9 grid gap-4 md:grid-cols-3">
+        {visible.map((item) => (
+          <article class="flex flex-col rounded-[1.6rem] border border-line bg-surface p-6 sm:p-7" data-reveal>
+            {!item.approved && <p class="mb-4 font-mono text-xs text-acid">{copy.pending}</p>}
+            <span class="font-serif text-5xl leading-none text-red" aria-hidden="true">“</span>
+            <blockquote class="mt-2 flex-1 text-[1.02rem] leading-relaxed text-paper/90">{item.quote[lang]}</blockquote>
+            <div class="mt-6 border-t border-line pt-5">
+              <p class="font-bold text-paper">{item.organization}</p>
+              <p class="mt-1 text-sm text-muted">{item.attribution[lang]}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

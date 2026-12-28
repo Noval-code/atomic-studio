@@ -1,0 +1,63 @@
+---
+import Star from './Star.astro';
+import type { Lang } from '../i18n/ui';
+import { whatsappUrl } from '../i18n/whatsapp';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const copy = lang === 'id' ? {
+  label: 'Pertanyaan umum',
+  title: 'Sebelum mulai proyek.',
+  intro: 'Jawaban singkat untuk membantu kamu menyiapkan diskusi.',
+  contact: 'Tanya lewat WhatsApp',
+  items: [
+    ['Berapa biaya pembuatan website atau aplikasi?', 'Biaya bergantung pada jumlah halaman, fitur, integrasi, dan kebutuhan desain. Ceritakan tujuan serta fitur utama yang kamu perlukan agar kami bisa membahas estimasi sesuai ruang lingkup.'],
+    ['Berapa lama pengerjaannya?', 'Durasi bergantung pada kompleksitas dan kesiapan materi. Setelah kebutuhan dipetakan, jadwal dan tahapan pengerjaan bisa dibahas sebelum proyek dimulai.'],
+    ['Apakah bisa mulai dari ide yang belum lengkap?', 'Bisa. Siapkan gambaran masalah, target pengguna, dan tujuan bisnis. Kami dapat membahas prioritas fitur bersama dari sana.'],
+    ['Bagaimana dengan domain dan hosting?', 'Kebutuhan domain dan hosting dibahas sesuai jenis proyek. Jika kamu sudah memilikinya, sampaikan saat diskusi agar pilihan teknis bisa disesuaikan.'],
+    ['Bagaimana proses revisi dan dukungan setelah rilis?', 'Jumlah revisi, masa dukungan, dan opsi pemeliharaan perlu disepakati dalam ruang lingkup proyek. Tanyakan detailnya saat konsultasi.'],
+  ],
+} : {
+  label: 'Frequently asked questions',
+  title: 'Before you start.',
+  intro: 'Quick answers to help you prepare for a project discussion.',
+  contact: 'Ask on WhatsApp',
+  items: [
+    ['How much does a website or app cost?', 'Cost depends on page count, features, integrations, and design needs. Share your goals and core features so we can discuss an estimate for the project scope.'],
+    ['How long does development take?', 'Timing depends on complexity and content readiness. Once requirements are mapped out, we can discuss a schedule and delivery stages.'],
+    ['Can we start with an incomplete idea?', 'Yes. Bring a description of the problem, target users, and business goals. We can discuss feature priorities from there.'],
+    ['What about domains and hosting?', 'Domain and hosting needs depend on the project. If you already have them, mention that during the discussion so technical options can be considered.'],
+    ['How do revisions and post-launch support work?', 'Revision limits, support periods, and maintenance options should be agreed in the project scope. Ask about these details during the consultation.'],
+  ],
+};
+---
+
+<section class="border-t border-line bg-ink py-16 sm:py-24" aria-labelledby="faq-title">
+  <div class="wrap grid gap-9 lg:grid-cols-12 lg:gap-12">
+    <div class="lg:col-span-4">
+      <p class="eyebrow"><Star class="size-3 text-red" /> {copy.label}</p>
+      <h2 id="faq-title" class="headline mt-5 text-[clamp(2rem,4vw,3.6rem)] leading-[0.95] text-paper">{copy.title}</h2>
+      <p class="mt-4 max-w-md text-muted">{copy.intro}</p>
+      <a href={whatsappUrl(lang)} target="_blank" rel="noopener noreferrer" class="link-underline mt-6 inline-flex text-paper">
+        {copy.contact} <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+    <div class="border-t border-line lg:col-span-8">
+      {copy.items.map(([question, answer]) => (
+        <details class="faq-item border-b border-line">
+          <summary class="flex cursor-pointer items-center justify-between gap-4 py-5 text-[1.06rem] font-semibold text-paper">
+            <span>{question}</span>
+            <span class="faq-indicator flex size-8 shrink-0 items-center justify-center rounded-full border border-line text-red" aria-hidden="true">+</span>
+          </summary>
+          <p class="max-w-2xl pb-6 leading-relaxed text-muted">{answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  summary { list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  details[open] .faq-indicator { transform: rotate(45deg); }
+</style>

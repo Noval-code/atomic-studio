@@ -118,6 +118,7 @@ const ogLocaleAlt = lang === 'id' ? 'en_US' : 'id_ID';
         );
 
         revealItems.forEach((item) => revealObserver.observe(item));
+        document.documentElement.classList.add('reveal-ready');
       }
 
       // Tombol salin nomor WhatsApp di halaman kontak.

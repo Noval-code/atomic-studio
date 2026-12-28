@@ -1,0 +1,52 @@
+{
+  "lang": "id",
+  "slug": "cekwa",
+  "title": "Cekwa.id",
+  "tag": "Pengembangan Produk",
+  "type": "Web App",
+  "featured": true,
+  "draft": true,
+  "order": 5,
+  "subtitle": "Platform analisis akun WhatsApp dan pengelolaan aktivitas bisnis.",
+  "summary": "Aplikasi web untuk analisis akun WhatsApp, rekomendasi keamanan, dan pengelolaan broadcast bisnis.",
+  "overview": [
+    "Cekwa.id menyediakan informasi analisis akun WhatsApp untuk kebutuhan bisnis.",
+    "Platform ini juga mencakup rekomendasi keamanan akun dan pengelolaan aktivitas broadcast."
+  ],
+  "challenge": "Tim bisnis membutuhkan gambaran kondisi akun dan aktivitas komunikasi yang mudah dipantau.",
+  "approach": [
+    "Menyajikan hasil analisis akun dalam antarmuka web.",
+    "Menampilkan rekomendasi keamanan akun.",
+    "Menyediakan tampilan pengelolaan aktivitas broadcast bisnis."
+  ],
+  "outcome": "Platform web yang menggabungkan informasi akun dan pengelolaan aktivitas komunikasi bisnis.",
+  "scope": [
+    "Analisis akun WhatsApp",
+    "Rekomendasi keamanan akun",
+    "Pengelolaan aktivitas broadcast",
+    "Antarmuka web dan layanan backend"
+  ],
+  "features": [
+    {
+      "title": "Analisis akun",
+      "description": "Tampilan web menyajikan informasi hasil analisis akun WhatsApp."
+    },
+    {
+      "title": "Rekomendasi keamanan",
+      "description": "Rekomendasi ditampilkan untuk membantu pengguna memahami kondisi keamanan akun."
+    },
+    {
+      "title": "Pengelolaan aktivitas",
+      "description": "Antarmuka menyediakan tampilan untuk pengelolaan aktivitas broadcast bisnis."
+    }
+  ],
+  "image": "/project/5.cekwa.id.png",
+  "live": "https://cekwa.id/",
+  "technologies": [
+    "Next.js",
+    "TypeScript",
+    "Go",
+    "Whatsmeow",
+    "PostgreSQL"
+  ]
+}

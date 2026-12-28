@@ -4,9 +4,9 @@ import ProjectCover from '../components/ProjectCover.astro';
 import Star from '../components/Star.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { ui, type Lang } from '../i18n/ui';
-import { route } from '../i18n/routing';
+import { route, projectRoute } from '../i18n/routing';
 import { whatsappUrl } from '../i18n/whatsapp';
-import type { ProjectEntry } from '../lib/content';
+import { getProjects, type ProjectEntry } from '../lib/content';
 
 interface Props {
   project: ProjectEntry;
@@ -22,6 +22,12 @@ const meta = {
 };
 const workHref = route(lang, 'work');
 const waProject = whatsappUrl(lang, { type: 'project', title: p.title });
+const projects = await getProjects(lang);
+const currentIndex = projects.findIndex((entry) => entry.data.slug === p.slug);
+const nextProject = projects.length > 1 ? projects[(currentIndex + 1) % projects.length] : undefined;
+const sections = lang === 'id'
+  ? { overview: 'Ringkasan', features: 'Fitur unggulan', approach: 'Pendekatan', outcome: 'Hasil & lingkup' }
+  : { overview: 'Overview', features: 'Key features', approach: 'Approach', outcome: 'Outcome & scope' };
 ---
 
 <BaseLayout lang={lang} title={meta.title} description={meta.description}>
@@ -48,12 +54,12 @@ const waProject = whatsappUrl(lang, { type: 'project', title: p.title });
             {p.tag}
           </span>
           <span class="chip">{p.type}</span>
-          <span class="chip">{p.year}</span>
+          {p.year && <span class="chip">{p.year}</span>}
         </div>
 
         <h1
           class="headline rise mt-6 leading-[0.84] text-paper"
-          style="animation-delay: 120ms; font-size: min(8.5rem, 10.4cqw);"
+          style="animation-delay: 120ms; font-size: clamp(2.1rem, 7cqw, 5.5rem);"
         >
           {p.title}
         </h1>
@@ -65,35 +71,47 @@ const waProject = whatsappUrl(lang, { type: 'project', title: p.title });
           {p.subtitle}
         </p>
 
-        <dl class="rise mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3" style="animation-delay: 280ms">
-          <div class="bg-surface px-5 py-5 sm:px-6">
+        <dl class="rise mt-8 grid grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] gap-px overflow-hidden rounded-2xl border border-line bg-line" style="animation-delay: 280ms">
+          {p.year && <div class="bg-surface px-5 py-5 sm:px-6">
             <dt class="font-mono text-[0.63rem] tracking-[0.14em] text-muted uppercase">{t.project.meta.year}</dt>
             <dd class="mt-2 font-wide text-[1.05rem] font-bold text-paper">{p.year}</dd>
-          </div>
-          <div class="bg-surface px-5 py-5 sm:px-6">
+          </div>}
+          {p.role && <div class="bg-surface px-5 py-5 sm:px-6">
             <dt class="font-mono text-[0.63rem] tracking-[0.14em] text-muted uppercase">{t.project.meta.role}</dt>
             <dd class="mt-2 font-wide text-[1.05rem] font-bold text-paper">{p.role}</dd>
-          </div>
+          </div>}
           <div class="bg-surface px-5 py-5 sm:px-6">
             <dt class="font-mono text-[0.63rem] tracking-[0.14em] text-muted uppercase">{t.project.meta.type}</dt>
             <dd class="mt-2 font-wide text-[1.05rem] font-bold text-paper">{p.type}</dd>
           </div>
         </dl>
+        {p.live && <a href={p.live} target="_blank" rel="noopener noreferrer" class="btn btn-primary mt-6">
+          {lang === 'id' ? 'Kunjungi website' : 'Visit website'} <span aria-hidden="true">↗</span>
+        </a>}
       </div>
     </header>
 
     <!-- ============ COVER ============ -->
     <section class="wrap pt-8 sm:pt-10" aria-label={p.title}>
       <div
-        class="overflow-hidden rounded-[1.9rem] border border-line bg-surface p-2.5 sm:rounded-[2.4rem] sm:p-3.5"
+        class="mx-auto max-w-[48rem] overflow-hidden rounded-[1.9rem] border border-line bg-surface p-2.5 sm:rounded-[2.4rem] sm:p-3.5"
         data-reveal
       >
-        <ProjectCover lang={lang} label={t.project.coverAlt} class="rounded-[1.45rem]! sm:rounded-[1.9rem]!" />
+        <ProjectCover lang={lang} image={p.image} label={p.title} class="rounded-[1.45rem]! sm:rounded-[1.9rem]!" />
       </div>
     </section>
 
+    <nav class="wrap mt-8" aria-label={lang === 'id' ? 'Bagian studi kasus' : 'Case study sections'}>
+      <div class="mx-auto flex max-w-[48rem] flex-wrap gap-2">
+        <a class="section-link" href="#overview">{sections.overview}</a>
+        {p.features.length > 0 && <a class="section-link" href="#features">{sections.features}</a>}
+        <a class="section-link" href="#approach">{sections.approach}</a>
+        <a class="section-link" href="#outcome">{sections.outcome}</a>
+      </div>
+    </nav>
+
     <!-- ============ OVERVIEW ============ -->
-    <section class="py-16 sm:py-24 lg:py-28" aria-labelledby="overview-title">
+    <section id="overview" class="scroll-mt-24 py-14 sm:py-20" aria-labelledby="overview-title">
       <div class="wrap grid gap-8 lg:grid-cols-12 lg:gap-12">
         <div class="lg:col-span-4" data-reveal>
           <div class="lg:sticky lg:top-28">
@@ -108,19 +126,41 @@ const waProject = whatsappUrl(lang, { type: 'project', title: p.title });
         </div>
         <div class="space-y-6 text-[1.08rem] leading-relaxed text-paper/85 sm:text-[1.22rem] lg:col-span-8" data-reveal>
           {p.overview.map((paragraph) => <p>{paragraph}</p>)}
+          {p.technologies.length > 0 && <div class="border-t border-line pt-5">
+            <p class="font-mono text-xs uppercase tracking-wider text-muted">{lang === 'id' ? 'Teknologi' : 'Technologies'}</p>
+            <ul class="mt-3 flex flex-wrap gap-2">
+              {p.technologies.map((technology) => <li class="rounded-full border border-line px-3 py-1 font-mono text-xs text-paper">{technology}</li>)}
+            </ul>
+          </div>}
         </div>
       </div>
     </section>
 
+    {p.features.length > 0 && <section id="features" class="scroll-mt-24 border-t border-line py-14 sm:py-20" aria-labelledby="features-title">
+      <div class="wrap">
+        <p class="eyebrow"><Star class="size-3 text-red" /> {sections.features}</p>
+        <h2 id="features-title" class="headline mt-4 text-[clamp(1.8rem,3.5vw,3rem)] leading-tight text-paper">{sections.features}</h2>
+        <div class="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {p.features.map((feature, index) => (
+            <article class:list={['rounded-[1.5rem] border border-line bg-surface p-6', index === 2 ? 'md:col-span-2 lg:col-span-1' : '']} data-reveal>
+              <span class="font-mono text-xs text-red">{String(index + 1).padStart(2, '0')}</span>
+              <h3 class="mt-4 text-xl font-bold text-paper">{feature.title}</h3>
+              <p class="mt-3 text-[0.95rem] leading-relaxed text-muted">{feature.description}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>}
+
     <!-- ============ CHALLENGE & APPROACH ============ -->
-    <section class="relative overflow-hidden border-y border-line bg-ink py-16 sm:py-24 lg:py-28">
+    <section id="approach" class="relative scroll-mt-24 overflow-hidden border-y border-line bg-ink py-14 sm:py-20" aria-label={sections.approach}>
       <div class="bg-dots mask-fade-b pointer-events-none absolute inset-0 opacity-20" aria-hidden="true"></div>
       <div class="wrap relative grid gap-12 lg:grid-cols-12 lg:gap-10">
         <div class="lg:col-span-5" data-reveal>
-          <p class="eyebrow">
+          <h2 class="eyebrow">
             <Star class="size-3 text-red" />
             {t.project.challengeLabel}
-          </p>
+          </h2>
           <Star class="mt-8 size-9 text-red" />
           <p class="mt-5 text-[clamp(1.5rem,2.7vw,2.35rem)] leading-[1.18] font-medium tracking-[-0.025em] text-paper">
             {p.challenge}
@@ -128,10 +168,10 @@ const waProject = whatsappUrl(lang, { type: 'project', title: p.title });
         </div>
 
         <div class="lg:col-span-6 lg:col-start-7" data-reveal>
-          <p class="eyebrow">
+          <h3 class="eyebrow">
             <Star class="size-3 text-red" />
             {t.project.approachLabel}
-          </p>
+          </h3>
           <ol class="mt-7 border-t border-line">
             {
               p.approach.map((item, index) => (
@@ -149,7 +189,7 @@ const waProject = whatsappUrl(lang, { type: 'project', title: p.title });
     </section>
 
     <!-- ============ OUTCOME & SCOPE ============ -->
-    <section class="py-16 sm:py-24">
+    <section id="outcome" class="scroll-mt-24 py-14 sm:py-20" aria-label={sections.outcome}>
       <div class="wrap grid gap-5 lg:grid-cols-12">
         <div class="relative overflow-hidden rounded-[2rem] bg-paper p-7 text-void sm:p-10 lg:col-span-7" data-reveal>
           <Star class="pointer-events-none absolute -bottom-12 -right-10 size-52 text-void/[0.06]" />
@@ -183,7 +223,7 @@ const waProject = whatsappUrl(lang, { type: 'project', title: p.title });
         </div>
       </div>
 
-      <div class="wrap mt-8">
+      {p.draft && <div class="wrap mt-8">
         <p
           class="flex flex-col gap-2 rounded-2xl border border-dashed border-paper/20 bg-surface/40 px-5 py-4 text-[0.82rem] leading-relaxed text-muted sm:flex-row sm:items-start sm:gap-4"
           data-reveal
@@ -193,7 +233,7 @@ const waProject = whatsappUrl(lang, { type: 'project', title: p.title });
           </span>
           <span>{t.project.draftNote}</span>
         </p>
-      </div>
+      </div>}
     </section>
 
     <!-- ============ BACK / CTA ============ -->
@@ -202,6 +242,9 @@ const waProject = whatsappUrl(lang, { type: 'project', title: p.title });
         <span aria-hidden="true">←</span>
         <span>{t.project.backToWork}</span>
       </a>
+      {nextProject && <a href={projectRoute(lang, nextProject.data.slug)} class="btn btn-outline">
+        {lang === 'id' ? 'Proyek berikutnya' : 'Next project'} · {nextProject.data.title} <span aria-hidden="true">→</span>
+      </a>}
       <a
         href={waProject}
         target="_blank"
@@ -221,4 +264,13 @@ const waProject = whatsappUrl(lang, { type: 'project', title: p.title });
   .project-head {
     container-type: inline-size;
   }
+  .section-link {
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    padding: 0.5rem 1rem;
+    color: var(--color-paper);
+    font-size: 0.85rem;
+    transition: border-color 180ms ease;
+  }
+  .section-link:hover { border-color: var(--color-red); }
 </style>

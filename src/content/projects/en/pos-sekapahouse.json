@@ -1,0 +1,52 @@
+{
+  "lang": "en",
+  "slug": "pos-sekapahouse",
+  "title": "POS Sekapahouse",
+  "tag": "Product Development",
+  "type": "Point of Sale",
+  "featured": true,
+  "draft": true,
+  "order": 2,
+  "subtitle": "A point-of-sale app for cafe operations and customer memberships.",
+  "summary": "A POS system for managing orders, transactions, and member points in one interface.",
+  "overview": [
+    "POS Sekapahouse provides an ordering and transaction workflow for cafe operations.",
+    "Membership and transaction history connect cashier activity with customer records."
+  ],
+  "challenge": "Cashier operations need an easy-to-use flow for selecting menu items and recording orders while serving customers.",
+  "approach": [
+    "Place the menu catalog and order cart in one view.",
+    "Provide member records and customer points management.",
+    "Support transaction history review and offline use."
+  ],
+  "outcome": "A cashier app with a catalog, cart, memberships, and transaction history in one system.",
+  "scope": [
+    "Menu catalog and ordering",
+    "Cashier cart and transactions",
+    "Membership and customer points",
+    "Transaction history and offline support"
+  ],
+  "features": [
+    {
+      "title": "Menu catalog",
+      "description": "Cashiers can search and select items by menu category on the ordering screen."
+    },
+    {
+      "title": "Order cart",
+      "description": "Selected items appear alongside the order summary and transaction total."
+    },
+    {
+      "title": "Membership",
+      "description": "Member records and customer points support membership-linked transactions."
+    }
+  ],
+  "image": "/project/2.pos%20sekapahouse.png",
+  "live": "https://pos.sekapahouse.com/",
+  "technologies": [
+    "Next.js",
+    "Express.js",
+    "PostgreSQL",
+    "Tailwind CSS",
+    "JavaScript"
+  ]
+}

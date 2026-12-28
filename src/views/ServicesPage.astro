@@ -5,6 +5,7 @@ import ServiceIcon from '../components/ServiceIcon.astro';
 import Star from '../components/Star.astro';
 import WhatsAppIcon from '../components/WhatsAppIcon.astro';
 import CtaBand from '../components/CtaBand.astro';
+import ProjectGuide from '../components/ProjectGuide.astro';
 import { ui, type Lang } from '../i18n/ui';
 import { whatsappUrl } from '../i18n/whatsapp';
 import { SITE } from '../config/site';
@@ -158,5 +159,6 @@ const meta = t.meta.services;
     </div>
   </section>
 
+  <ProjectGuide lang={lang} />
   <CtaBand lang={lang} />
 </BaseLayout>

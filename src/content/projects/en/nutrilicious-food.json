@@ -1,0 +1,55 @@
+{
+  "lang": "en",
+  "slug": "nutrilicious-food",
+  "title": "Nutrilicious Food",
+  "tag": "Product Development",
+  "type": "Web App",
+  "featured": true,
+  "draft": true,
+  "order": 4,
+  "subtitle": "A healthy catering ordering platform with AI features.",
+  "summary": "A healthy catering website with customizable orders, a chatbot, and ingredient demand predictions.",
+  "overview": [
+    "Nutrilicious Food provides an online ordering experience for healthy catering.",
+    "Customers can customize orders, with supporting features including a chatbot and ingredient demand predictions."
+  ],
+  "challenge": "Customers need a way to choose catering that fits their needs, while operators need to estimate ingredient demand.",
+  "approach": [
+    "Provide an ordering flow with customization options.",
+    "Use a RAG-based chatbot to help answer questions.",
+    "Use Random Forest to predict ingredient demand."
+  ],
+  "outcome": "A catering ordering site with chatbot assistance and ingredient demand prediction.",
+  "scope": [
+    "Catering catalog and ordering",
+    "Order customization",
+    "RAG-based chatbot",
+    "Random Forest ingredient demand prediction"
+  ],
+  "features": [
+    {
+      "title": "Catering orders",
+      "description": "Customers can browse catering options and customize their orders."
+    },
+    {
+      "title": "Chatbot",
+      "description": "A RAG-based chatbot helps answer questions using available information."
+    },
+    {
+      "title": "Ingredient prediction",
+      "description": "A Random Forest model is used to estimate ingredient demand."
+    }
+  ],
+  "image": "/project/4.nutrilicious.png",
+  "live": "https://nutriliciousfood.web.id/",
+  "technologies": [
+    "Next.js",
+    "Flask",
+    "MongoDB",
+    "RAG",
+    "Random Forest",
+    "Python",
+    "Tailwind CSS",
+    "TypeScript"
+  ]
+}

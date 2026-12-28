@@ -1,0 +1,52 @@
+{
+  "lang": "id",
+  "slug": "pos-sekapahouse",
+  "title": "POS Sekapahouse",
+  "tag": "Pengembangan Produk",
+  "type": "Point of Sale",
+  "featured": true,
+  "draft": true,
+  "order": 2,
+  "subtitle": "Aplikasi kasir untuk operasional kafe dan keanggotaan pelanggan.",
+  "summary": "Sistem POS untuk mengelola pesanan, transaksi, dan poin member dalam satu antarmuka.",
+  "overview": [
+    "POS Sekapahouse menyediakan alur pemesanan dan pencatatan transaksi untuk operasional kafe.",
+    "Fitur keanggotaan dan riwayat transaksi membantu menghubungkan aktivitas kasir dengan data pelanggan."
+  ],
+  "challenge": "Operasional kasir memerlukan alur pemilihan menu dan pencatatan pesanan yang mudah digunakan saat melayani pelanggan.",
+  "approach": [
+    "Menempatkan katalog menu dan keranjang pesanan dalam satu tampilan.",
+    "Menyediakan pengelolaan data member dan poin pelanggan.",
+    "Mendukung peninjauan riwayat transaksi dan penggunaan offline."
+  ],
+  "outcome": "Aplikasi kasir dengan katalog, keranjang, keanggotaan, dan riwayat transaksi yang dapat diakses dalam satu sistem.",
+  "scope": [
+    "Katalog menu dan pemesanan",
+    "Keranjang dan transaksi kasir",
+    "Keanggotaan serta poin pelanggan",
+    "Riwayat transaksi dan dukungan offline"
+  ],
+  "features": [
+    {
+      "title": "Katalog menu",
+      "description": "Kasir dapat mencari dan memilih item dari kategori menu pada layar pemesanan."
+    },
+    {
+      "title": "Keranjang pesanan",
+      "description": "Item pilihan ditampilkan bersama ringkasan pesanan dan total transaksi."
+    },
+    {
+      "title": "Keanggotaan",
+      "description": "Data member dan poin pelanggan mendukung alur transaksi yang terkait dengan keanggotaan."
+    }
+  ],
+  "image": "/project/2.pos%20sekapahouse.png",
+  "live": "https://pos.sekapahouse.com/",
+  "technologies": [
+    "Next.js",
+    "Express.js",
+    "PostgreSQL",
+    "Tailwind CSS",
+    "JavaScript"
+  ]
+}

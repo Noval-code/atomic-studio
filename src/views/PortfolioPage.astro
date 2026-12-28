@@ -2,11 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import FeaturedProjectCard from '../components/FeaturedProjectCard.astro';
-import Star from '../components/Star.astro';
-import WhatsAppIcon from '../components/WhatsAppIcon.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { ui, type Lang } from '../i18n/ui';
-import { whatsappUrl } from '../i18n/whatsapp';
 import { getProjects } from '../lib/content';
 
 interface Props {
@@ -18,7 +15,6 @@ const t = ui[lang];
 const page = t.work;
 const projects = await getProjects(lang);
 const meta = t.meta.work;
-const waHref = whatsappUrl(lang);
 const count = String(projects.length).padStart(2, '0');
 ---
 
@@ -50,40 +46,6 @@ const count = String(projects.length).padStart(2, '0');
           ))
         }
 
-        <article
-          class="relative overflow-hidden rounded-[1.8rem] border border-dashed border-paper/25 bg-surface/50 p-7 sm:rounded-[2.25rem] sm:p-10 lg:p-12"
-          data-reveal
-        >
-          <div class="bg-dots pointer-events-none absolute inset-0 opacity-15" aria-hidden="true"></div>
-          <Star class="pointer-events-none absolute -bottom-10 -right-8 size-56 text-red/10 sm:size-72" />
-
-          <div class="relative grid gap-8 lg:grid-cols-12 lg:items-center">
-            <div class="lg:col-span-8">
-              <p class="eyebrow">
-                <Star class="size-3 text-red" />
-                {page.next.label}
-              </p>
-              <h2 class="headline mt-5 max-w-2xl text-[clamp(2rem,4.1vw,3.5rem)] leading-[0.95] text-paper">
-                {page.next.title}
-              </h2>
-              <p class="mt-4 max-w-xl text-[0.98rem] leading-relaxed text-muted">
-                {page.next.text}
-              </p>
-            </div>
-            <div class="lg:col-span-4 lg:justify-self-end">
-              <a
-                href={waHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-primary w-full sm:w-auto"
-              >
-                <WhatsAppIcon class="size-4" text={t.common.chatWhatsApp} />
-                <span>{page.next.cta}</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </div>
-        </article>
       </div>
     </div>
   </section>

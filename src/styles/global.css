@@ -372,7 +372,7 @@
 }
 
 /* ---------- Scroll reveal ---------- */
-.js [data-reveal] {
+.reveal-ready [data-reveal] {
   opacity: 0;
   transform: translateY(26px);
   transition:
@@ -381,7 +381,8 @@
   transition-delay: var(--reveal-delay, 0ms);
 }
 
-.js [data-reveal].is-visible {
+.reveal-ready [data-reveal].is-visible,
+.reveal-ready [data-reveal]:focus-within {
   opacity: 1;
   transform: none;
 }
@@ -497,7 +498,7 @@ html:has(.mobile-dialog[open]) {
     scroll-behavior: auto !important;
   }
 
-  .js [data-reveal] {
+  .reveal-ready [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
   }

@@ -8,6 +8,7 @@
   "role": "Web Development",
   "type": "Company Profile",
   "featured": true,
+  "draft": true,
   "order": 1,
   "summary": "A company profile website designed to introduce Sekapahouse clearly: a warm story, a simple flow, and a comfortable experience on every screen.",
   "overview": [
@@ -20,12 +21,29 @@
     "Designing a responsive interface with large typography and generous breathing room.",
     "Adding a clear contact path so visitors can reach out without friction."
   ],
-  "outcome": "A fast, easy-to-update website that stays consistent across screen sizes.",
+  "outcome": "A company website connecting brand information, menus, related services, and member access in one experience.",
   "scope": [
     "Information structure & page flow",
     "Responsive interface development",
     "Performance & mobile optimisation",
     "Direct contact integration"
   ],
-  "cover": "sekapahouse"
+  "cover": "sekapahouse",
+  "features": [
+    {
+      "title": "Brand profile",
+      "description": "The homepage introduces Sekapahouse through visuals and messaging that reflect the brand."
+    },
+    {
+      "title": "Service navigation",
+      "description": "Navigation guides visitors to information about Sekapahouse, its menu, and related services."
+    },
+    {
+      "title": "Member access",
+      "description": "The main navigation provides a path to member sign-in."
+    }
+  ],
+  "image": "/project/1.sekapahouse.png",
+  "live": "https://sekapahouse.com/",
+  "technologies": []
 }

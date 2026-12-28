@@ -8,6 +8,7 @@
   "role": "Web Development",
   "type": "Company Profile",
   "featured": true,
+  "draft": true,
   "order": 1,
   "summary": "Website company profile yang dirancang untuk memperkenalkan Sekapahouse dengan jelas: cerita yang hangat, alur yang sederhana, dan pengalaman yang nyaman di semua layar.",
   "overview": [
@@ -20,12 +21,29 @@
     "Merancang antarmuka responsif dengan tipografi besar dan ruang napas yang cukup.",
     "Menambahkan jalur kontak yang jelas agar pengunjung bisa langsung terhubung."
   ],
-  "outcome": "Website yang cepat, mudah diperbarui, dan konsisten di berbagai ukuran layar.",
+  "outcome": "Website profil yang menghubungkan informasi brand, menu, layanan terkait, dan akses member dalam satu pengalaman.",
   "scope": [
     "Struktur informasi & alur halaman",
     "Pengembangan antarmuka responsif",
     "Optimasi performa & mobile",
     "Integrasi tombol kontak langsung"
   ],
-  "cover": "sekapahouse"
+  "cover": "sekapahouse",
+  "features": [
+    {
+      "title": "Profil brand",
+      "description": "Halaman utama memperkenalkan Sekapahouse dengan visual dan pesan yang mencerminkan karakter brand."
+    },
+    {
+      "title": "Navigasi layanan",
+      "description": "Menu membantu pengunjung menuju informasi tentang Sekapahouse, menu, dan layanan terkait."
+    },
+    {
+      "title": "Akses member",
+      "description": "Jalur masuk member tersedia dari navigasi utama website."
+    }
+  ],
+  "image": "/project/1.sekapahouse.png",
+  "live": "https://sekapahouse.com/",
+  "technologies": []
 }

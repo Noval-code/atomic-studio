@@ -5,9 +5,10 @@ interface Props {
   lang?: Lang;
   class?: string;
   label?: string;
+  image?: string;
 }
 
-const { lang = 'id', class: className = '', label = 'Sekapahouse' } = Astro.props;
+const { lang = 'id', class: className = '', label = 'Sekapahouse', image } = Astro.props;
 const uid = Math.random().toString(36).slice(2, 8);
 
 const copy =
@@ -38,6 +39,9 @@ const copy =
       };
 ---
 
+{image ? (
+  <img src={image} alt={label} class:list={['block h-auto w-full', className]} loading="lazy" decoding="async" />
+) : (
 <div class:list={['pcover', className]} role="img" aria-label={label}>
   <div class="pcover__bar">
     <div class="pcover__dots">
@@ -132,6 +136,7 @@ const copy =
     </div>
   </div>
 </div>
+)}
 
 <style>
   .pcover {

@@ -1,0 +1,56 @@
+{
+  "lang": "id",
+  "slug": "panggora",
+  "title": "Panggora",
+  "tag": "Pengembangan Produk",
+  "type": "Web App",
+  "featured": true,
+  "draft": true,
+  "order": 3,
+  "subtitle": "Platform pengelolaan properti dan tagihan dalam satu tempat.",
+  "summary": "Aplikasi untuk mengelola properti, penyewa, okupansi, pembayaran, dan laporan keuangan.",
+  "overview": [
+    "Panggora ditujukan untuk pengelolaan rumah kos, apartemen, rumah sewa, dan properti komersial.",
+    "Platform ini menyatukan data penyewa, status hunian, tagihan, serta arus pengeluaran dan pembayaran."
+  ],
+  "challenge": "Pengelola properti perlu memantau status kamar dan pembayaran yang tersebar di beberapa catatan operasional.",
+  "approach": [
+    "Mengelompokkan data properti, kamar, dan penyewa.",
+    "Menyediakan pencatatan tagihan, pembayaran, serta pengeluaran.",
+    "Menampilkan ringkasan okupansi dan laporan keuangan."
+  ],
+  "outcome": "Dashboard pengelolaan properti dengan ringkasan hunian, tagihan, dan catatan keuangan.",
+  "scope": [
+    "Manajemen properti dan kamar",
+    "Data penyewa serta okupansi",
+    "Tagihan dan pembayaran",
+    "Pengeluaran dan laporan keuangan"
+  ],
+  "features": [
+    {
+      "title": "Properti dan kamar",
+      "description": "Data properti serta kamar dikelompokkan untuk membantu pengelola melihat unit yang tersedia."
+    },
+    {
+      "title": "Penyewa dan okupansi",
+      "description": "Catatan penyewa dan status hunian membantu pemantauan penggunaan kamar."
+    },
+    {
+      "title": "Tagihan dan laporan",
+      "description": "Tagihan, pembayaran, dan pengeluaran dirangkum dalam tampilan operasional dan laporan keuangan."
+    }
+  ],
+  "image": "/project/3.panggora.png",
+  "live": "https://panggora.my.id/",
+  "technologies": [
+    "Svelte",
+    "Bun",
+    "TypeScript",
+    "Hono",
+    "Zod",
+    "PostgreSQL",
+    "Neon",
+    "Tailwind CSS",
+    "Cloudflare Workers"
+  ]
+}

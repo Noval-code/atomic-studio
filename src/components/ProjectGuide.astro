@@ -1,0 +1,53 @@
+---
+import Star from './Star.astro';
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const copy = lang === 'id' ? {
+  label: 'Panduan memilih',
+  title: 'Mulai dari kebutuhanmu.',
+  intro: 'Pilih arah awal berdasarkan masalah yang ingin diselesaikan. Ruang lingkup dan estimasi dibahas saat konsultasi.',
+  options: [
+    ['Landing page', 'Untuk memperkenalkan satu produk, kampanye, atau penawaran dengan satu tujuan utama.'],
+    ['Company profile', 'Untuk menampilkan profil usaha, layanan, portofolio, dan cara menghubungi tim.'],
+    ['Web app atau dashboard', 'Untuk proses seperti pengelolaan data, laporan, dan akses pengguna.'],
+    ['Aplikasi mobile', 'Untuk pengalaman Android atau iOS yang membutuhkan akses dari ponsel.'],
+  ],
+  cost: 'Yang memengaruhi estimasi',
+  costText: 'Jumlah halaman atau layar, alur pengguna, integrasi, kebutuhan desain, serta kesiapan konten akan membantu menentukan biaya dan jadwal.',
+} : {
+  label: 'Choosing a solution',
+  title: 'Start with your needs.',
+  intro: 'Choose an initial direction based on the problem you want to solve. Scope and estimates are discussed during consultation.',
+  options: [
+    ['Landing page', 'Introduce a single product, campaign, or offer with one primary goal.'],
+    ['Company profile', 'Present your business, services, work, and contact details.'],
+    ['Web app or dashboard', 'Support workflows such as data management, reporting, and user access.'],
+    ['Mobile app', 'Build an Android or iOS experience for people using their phones.'],
+  ],
+  cost: 'What affects the estimate',
+  costText: 'Page or screen count, user flows, integrations, design needs, and content readiness help determine cost and timing.',
+};
+---
+
+<section class="border-y border-line bg-ink py-16 sm:py-24" aria-labelledby="guide-title">
+  <div class="wrap">
+    <p class="eyebrow"><Star class="size-3 text-red" /> {copy.label}</p>
+    <h2 id="guide-title" class="headline mt-5 text-[clamp(2rem,4vw,3.6rem)] leading-[0.95] text-paper">{copy.title}</h2>
+    <p class="mt-5 max-w-2xl leading-relaxed text-muted">{copy.intro}</p>
+    <div class="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {copy.options.map(([title, description], index) => (
+        <article class="rounded-[1.5rem] border border-line bg-surface p-6">
+          <span class="font-mono text-xs text-red">0{index + 1}</span>
+          <h3 class="mt-5 text-xl font-bold text-paper">{title}</h3>
+          <p class="mt-3 text-sm leading-relaxed text-muted">{description}</p>
+        </article>
+      ))}
+    </div>
+    <div class="mt-5 rounded-[1.5rem] border border-line bg-surface p-6 sm:p-8">
+      <h3 class="text-lg font-bold text-paper">{copy.cost}</h3>
+      <p class="mt-2 max-w-3xl leading-relaxed text-muted">{copy.costText}</p>
+    </div>
+  </div>
+</section>

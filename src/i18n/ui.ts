@@ -48,9 +48,10 @@ const id = {
   },
   home: {
     hero: {
-      titleTop: 'Inti kecil.',
-      titleAccent: 'Dampak',
-      titleBottom: 'Besar.',
+      titleTop: 'Website &',
+      titleAccent: 'Aplikasi',
+      titleBottom: 'Bisnis.',
+      brandLine: 'Inti kecil. Dampak besar.',
       description:
         'Atomic Studio merancang dan membangun website, aplikasi mobile, serta software kustom yang rapi di belakang layar dan terasa nyata di depan pengguna.',
       primaryCta: 'Diskusikan Proyek',
@@ -81,7 +82,7 @@ const id = {
       titleLead: 'Karya yang',
       titleAccent: 'berbicara.',
       description:
-        'Satu proyek dulu, kami rakit dengan serius. Berikut salah satu yang sudah kami kerjakan.',
+        'Jelajahi studi kasus website, aplikasi kasir, dan platform bisnis yang kami kembangkan.',
     },
     about: {
       label: '03 — Tentang Atomic Studio',
@@ -172,8 +173,8 @@ const id = {
     heroTitleTop: 'Karya yang',
     heroTitleAccent: 'sudah jalan.',
     heroDescription:
-      'Tempat kami menunjukkan apa yang sudah dibangun. Mulai dari satu proyek, dan akan terus bertambah.',
-    countLabel: 'Proyek terpilih',
+      'Jelajahi studi kasus produk digital beserta fitur dan teknologi yang digunakan.',
+    countLabel: 'Proyek ditampilkan',
     next: {
       label: 'Slot berikutnya',
       title: 'Proyek berikutnya bisa jadi milikmu.',
@@ -196,7 +197,7 @@ const id = {
     backToWork: 'Kembali ke portofolio',
     discuss: 'Diskusikan proyek serupa',
     draftNote:
-      'Studi kasus ini masih berupa draft awal dan akan diperbarui dengan detail proyek yang sebenarnya.',
+      'Ringkasan fitur ini disusun dari informasi yang tersedia. Detail proses pengerjaan dan hasil terukur masih perlu dikonfirmasi.',
     coverAlt:
       'Pratinjau visual website Sekapahouse dengan palet krem, hijau gelap, dan aksen oranye',
   },
@@ -314,9 +315,10 @@ const en: UI = {
   },
   home: {
     hero: {
-      titleTop: 'Small core.',
-      titleAccent: 'Massive',
-      titleBottom: 'impact.',
+      titleTop: 'Websites &',
+      titleAccent: 'Business',
+      titleBottom: 'Apps.',
+      brandLine: 'Small core. Massive impact.',
       description:
         'Atomic Studio designs and builds websites, mobile apps, and custom software—clean under the hood, unmistakable in the hands of users.',
       primaryCta: 'Discuss Your Project',
@@ -347,7 +349,7 @@ const en: UI = {
       titleLead: 'Work that',
       titleAccent: 'speaks.',
       description:
-        'One project to start with, built with full attention. Here is a piece we have already put together.',
+        'Explore selected websites, point-of-sale apps, and business platforms with their technologies.',
     },
     about: {
       label: '03 — About Atomic Studio',
@@ -438,8 +440,8 @@ const en: UI = {
     heroTitleTop: 'Work that’s',
     heroTitleAccent: 'out in the wild.',
     heroDescription:
-      'A place to show what we have built. Starting with one project—and growing from here.',
-    countLabel: 'Selected projects',
+      'Explore case studies and digital product references with their technologies.',
+    countLabel: 'Projects shown',
     next: {
       label: 'Next slot',
       title: 'The next project could be yours.',
@@ -461,7 +463,7 @@ const en: UI = {
     scopeLabel: 'Scope of work',
     backToWork: 'Back to portfolio',
     discuss: 'Discuss a similar project',
-    draftNote: 'This case study is an early draft and will be updated with the actual project details.',
+    draftNote: 'This feature summary uses the available information. Delivery details and measured outcomes still need confirmation.',
     coverAlt:
       'Visual preview of the Sekapahouse website with a cream, deep green, and orange palette',
   },

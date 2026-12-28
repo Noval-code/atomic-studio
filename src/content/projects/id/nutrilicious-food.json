@@ -1,0 +1,55 @@
+{
+  "lang": "id",
+  "slug": "nutrilicious-food",
+  "title": "Nutrilicious Food",
+  "tag": "Pengembangan Produk",
+  "type": "Web App",
+  "featured": true,
+  "draft": true,
+  "order": 4,
+  "subtitle": "Platform pemesanan katering sehat dengan rekomendasi berbasis AI.",
+  "summary": "Website katering sehat dengan pemesanan yang dapat disesuaikan, chatbot, dan prediksi kebutuhan bahan.",
+  "overview": [
+    "Nutrilicious Food menyediakan pengalaman pemesanan katering sehat melalui website.",
+    "Pelanggan dapat menyesuaikan pesanan, sementara fitur pendukung mencakup chatbot dan prediksi kebutuhan bahan baku."
+  ],
+  "challenge": "Pelanggan membutuhkan cara untuk memilih katering sesuai kebutuhan, dan pengelola perlu memperkirakan kebutuhan bahan.",
+  "approach": [
+    "Menyediakan alur pemesanan dengan pilihan penyesuaian.",
+    "Menggunakan chatbot berbasis RAG untuk membantu menjawab pertanyaan.",
+    "Menggunakan Random Forest untuk memprediksi kebutuhan bahan baku."
+  ],
+  "outcome": "Website pemesanan katering dengan bantuan chatbot dan fitur prediksi kebutuhan bahan.",
+  "scope": [
+    "Katalog dan pemesanan katering",
+    "Penyesuaian pesanan",
+    "Chatbot berbasis RAG",
+    "Prediksi kebutuhan bahan dengan Random Forest"
+  ],
+  "features": [
+    {
+      "title": "Pemesanan katering",
+      "description": "Pelanggan dapat melihat pilihan katering dan menyesuaikan pesanan dengan kebutuhannya."
+    },
+    {
+      "title": "Chatbot",
+      "description": "Chatbot berbasis RAG membantu menjawab pertanyaan menggunakan informasi yang tersedia."
+    },
+    {
+      "title": "Prediksi bahan",
+      "description": "Model Random Forest digunakan untuk memperkirakan kebutuhan bahan baku."
+    }
+  ],
+  "image": "/project/4.nutrilicious.png",
+  "live": "https://nutriliciousfood.web.id/",
+  "technologies": [
+    "Next.js",
+    "Flask",
+    "MongoDB",
+    "RAG",
+    "Random Forest",
+    "Python",
+    "Tailwind CSS",
+    "TypeScript"
+  ]
+}
